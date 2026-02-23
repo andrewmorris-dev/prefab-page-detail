@@ -1,0 +1,8 @@
+{
+  "$schema": "https://xunit.net/schema/v3/testconfig.schema.json",
+  "parallel": {
+    "assembly": true,
+    "collections": true,
+    "defaultMaxParallelThreads": 0
+  }
+}

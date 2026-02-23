@@ -1,0 +1,65 @@
+{% set product_card_layout = product_card_layout|default('grid') %}
+<div class="product-card product-card--layout--{{ product_card_layout }}">
+    {% if product.sale or product.new %}
+        <div class="product-card__badges-list">
+            {% if product.sale %}<div class="product-card__badge product-card__badge--style--sale">Sale</div>{% endif %}
+            {% if product.new %}<div class="product-card__badge product-card__badge--style--new">New</div>{% endif %}
+            {#<div class="product-card__badge product-card__badge--style--bestseller">Hot</div>#}
+        </div>
+    {% endif %}
+    <div class="product-card__actions">
+        <div class="product-card__actions-list">
+            <button class="btn btn-light btn-svg-icon btn-sm" type="button">
+                <svg width="16px" height="16px"><use xlink:href="images/sprite.svg#quickview-16"></use></svg>
+            </button>
+            <button class="btn btn-light btn-svg-icon btn-sm" type="button">
+                <svg width="16px" height="16px"><use xlink:href="images/sprite.svg#wishlist-16"></use></svg>
+            </button>
+            <button class="btn btn-light btn-svg-icon btn-sm" type="button">
+                <svg width="16px" height="16px"><use xlink:href="images/sprite.svg#compare-16"></use></svg>
+            </button>
+        </div>
+    </div>
+    <div class="product-card__image">
+        <a href="product.html"><img srcset="{{ product.images|first }}.jpg 1x, {{ product.images|first }}@2x.jpg 2x" src="{{ product.images|first }}.jpg" alt=""></a>
+    </div>
+    <div class="product-card__info">
+        <div class="product-card__category">
+            <a href="">{{ product.category }}</a>
+        </div>
+        <div class="product-card__name">
+            <a href="product.html">{{ product.name }}</a>
+        </div>
+        <div class="product-card__rating">
+            <div class="product-card__rating-title">Reviews ({{ product.reviews }})</div>
+            <div class="product-card__rating-stars">
+                {% include '/partials/rating.twig' with {'rating': product.rating} %}
+            </div>
+        </div>
+        <div class="product-card__description">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse dictum libero eget metus suscipit placerat. Duis
+            consequat tellus laoreet tellus pharetra, eu tempor mi ornare. Nulla at nibh urna. Morbi vulputate enim id sapien.
+        </div>
+        <div class="product-card__prices-list">
+            <div class="product-card__price">
+                {% if product.compare_at_price %}
+                    <span class="product-card__price-new">{{ product.price|default('$2,750.00') }}</span>
+                    <span class="product-card__price-old">{{ product.compare_at_price|default('$2,750.00') }}</span>
+                {% else %}
+                    {{ product.price|default('$2,750.00') }}
+                {% endif %}
+            </div>
+        </div>
+        <div class="product-card__buttons">
+            <div class="product-card__buttons-list">
+                <button class="btn btn-primary product-card__addtocart" type="button">Add To Cart</button>
+                <button class="btn btn-light btn-svg-icon product-card__wishlist" type="button">
+                    <svg width="16px" height="16px"><use xlink:href="images/sprite.svg#wishlist-16"></use></svg>
+                </button>
+                <button class="btn btn-light btn-svg-icon product-card__compare" type="button">
+                    <svg width="16px" height="16px"><use xlink:href="images/sprite.svg#compare-16"></use></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

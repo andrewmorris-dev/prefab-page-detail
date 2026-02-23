@@ -1,0 +1,16 @@
+/*
+ * filter-price
+ */
+
+@import '../variables';
+
+
+.filter-price {
+    margin-top: 12px;
+}
+.filter-price__title {
+    margin-top: 12px;
+    padding-bottom: 4px;
+    font-size: 14px;
+    color: $filter-price-title-color;
+}

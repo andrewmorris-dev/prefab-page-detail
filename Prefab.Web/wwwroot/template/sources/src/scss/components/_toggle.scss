@@ -1,0 +1,83 @@
+/*
+ * toggle
+ */
+
+@import '../variables';
+@import '../mixins/direction';
+
+
+.toggle__title {
+    $h-padding: 22px;
+    $v-padding: 15px;
+
+    display: block;
+    margin-bottom: 0;
+
+    button {
+        padding: $v-padding $h-padding;
+        font-size: 15px;
+        line-height: 21px;
+        font-weight: 600;
+        font-family: inherit;
+        color: inherit;
+        letter-spacing: -.02em;
+        width: 100%;
+        background-color: transparent;
+        border: none;
+        cursor: pointer;
+        fill: $details-arrow-color;
+        position: relative;
+
+        @include direction {
+            #{$padding-inline-end}: ($h-padding * 2 + 9px);
+            text-align: $inline-start;
+        }
+
+        &:hover {
+            background-color: $details-hover-bg-color;
+        }
+        &:focus {
+            outline: none;
+        }
+
+        svg {
+            position: absolute;
+            top: calc(50% - 5px);
+            transition: transform .2s;
+
+            @include direction {
+                #{$inset-inline-end}: $h-padding + 2px;
+
+                @if ($direction == rtl) {
+                    transform: rotateZ(180deg);
+                }
+            }
+        }
+    }
+}
+.toggle__body {
+    overflow: hidden;
+    height: 0;
+    opacity: 0;
+    transition: height .2s, opacity .2s;
+}
+.toggle__content {
+    border-top: 1px solid $details-divider-color;
+    padding: 20px 22px;
+    font-size: 15px;
+    line-height: 22px;
+}
+.toggle--open {
+    .toggle__title button svg {
+        @include direction {
+            transform:
+                rotateZ(if($direction == rtl, 270deg, -90deg))
+                translateX(-.5px) // SKIP-RTL
+                translateY(#{.5px * $transform-direction});
+        }
+    }
+    .toggle__body {
+        height: auto;
+        opacity: 1;
+    }
+}

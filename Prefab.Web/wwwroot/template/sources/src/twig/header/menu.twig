@@ -1,0 +1,17 @@
+<ul class="menu">
+    {% for menu_item in menu %}
+        <li class="menu__item">
+            <a class="menu__link" href="{{ menu_item.url }}">
+                {{ menu_item.title }}
+                {% if menu_item.menu %}
+                    <svg class="menu__link-arrow" width="6px" height="9px"><use xlink:href="images/sprite.svg#arrow-right-6x9"></use></svg>
+                {% endif %}
+            </a>
+            {% if menu_item.menu %}
+                <div class="menu__sub">
+                    {% include '/header/menu.twig' with {'menu': menu_item.menu} %}
+                </div>
+            {% endif %}
+        </li>
+    {% endfor %}
+</ul>

@@ -1,0 +1,118 @@
+/*
+ * block-collections
+ */
+
+@import '../variables';
+@import '../mixins';
+@import '../mixins/direction';
+
+
+.block-collections {}
+.block-collections__item--start {
+    @include direction {
+        #{$padding-inline-end}: 10px;
+    }
+}
+.block-collections__item--end {
+    @include direction {
+        #{$padding-inline-start}: 10px;
+    }
+}
+.block-collections__image {
+    @include card();
+
+    position: relative;
+    padding: 15px;
+    text-align: center;
+
+    img {
+        max-width: 100%;
+    }
+}
+.block-collections__name {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -.03em;
+    margin-bottom: 4px;
+    backface-visibility: hidden;
+}
+.block-collections__description {
+    font-size: 15px;
+    line-height: 22px;
+    color: $block-collections-description-color;
+    margin-bottom: 20px;
+}
+
+
+@media (min-width: 768px) {
+    .block-collections__info--top-start {
+        padding-top: 15px;
+        padding-bottom: 25px;
+        margin-top: 30px;
+
+        @include direction {
+            #{$border-inline-start}: 1px solid $block-collections-divider-color;
+            #{$margin-inline-start}: 35px;
+            #{$padding-inline-start}: 30px;
+        }
+    }
+    .block-collections__info--bottom-end {
+        padding-top: 20px;
+        padding-bottom: 20px;
+        margin-bottom: 30px;
+
+        @include direction {
+            #{$border-inline-start}: 1px solid $block-collections-divider-color;
+            #{$margin-inline-start}: 35px;
+            #{$padding-inline-start}: 30px;
+        }
+    }
+}
+
+
+@media (max-width: 991px) {
+    .block-collections__image {
+        padding: 10px;
+    }
+    .block-collections__item--start {
+        @include direction {
+            #{$padding-inline-end}: 0;
+        }
+    }
+    .block-collections__item--end {
+        @include direction {
+            #{$padding-inline-start}: 0;
+        }
+    }
+
+    .block-collections__info--bottom-end {
+        @include direction {
+            #{$margin-inline-start}: 20px;
+            #{$padding-inline-start}: 25px;
+        }
+    }
+    .block-collections__info--top-start {
+        @include direction {
+            #{$margin-inline-start}: 20px;
+            #{$padding-inline-start}: 25px;
+        }
+    }
+}
+
+
+@media (max-width: 767px) {
+    .block-collections__item {
+        display: flex;
+        flex-direction: column;
+    }
+    .block-collections__info {
+        order: 1;
+        padding-top: 20px;
+        padding-bottom: 20px;
+
+        @include direction {
+            #{$padding-inline-end}: 25px;
+            #{$border-inline-start}: 1px solid $block-collections-divider-color;
+        }
+    }
+}

@@ -1,0 +1,22 @@
+<ul class="widget-categories__list">
+    {% for category in categories %}
+        <li class="widget-categories__item" data-collapse-item>
+            {% if category.children %}
+                <button class="widget-categories__arrow" data-collapse-trigger>
+                    <svg width="4px" height="8px"><use xlink:href="images/sprite.svg#arrow-light-left-4x8"></use></svg>
+                </button>
+            {% endif %}
+
+            <a href="" class="widget-categories__link">
+                {{ category.name }}
+                {% if category.counter %} <span class="widget-categories__counter">({{ category.counter }})</span>{% endif %}
+            </a>
+
+            {% if category.children %}
+                <div class="widget-categories__sublist" data-collapse-content>
+                    {% include '/widgets/categories/list.twig' with {'categories': category.children} %}
+                </div>
+            {% endif %}
+        </li>
+    {% endfor %}
+</ul>

@@ -1,0 +1,37 @@
+[
+  {
+    "name": "Price Range",
+    "open": true,
+    "type": "price",
+    "from": 30,
+    "to": 400,
+    "min": 0,
+    "max": 500
+  },
+  {
+    "name": "Material",
+    "open": true,
+    "type": "checkbox",
+    "options": [
+      {"name": "Wood", "counter": 4},
+      {"name": "Metal", "counter": 12},
+      {"name": "Plastic", "counter": 27},
+      {"name": "Glass", "counter": 3},
+      {"name": "Leather", "counter": 9},
+      {"name": "Cotton", "counter": 15}
+    ]
+  },
+  {
+    "name": "Color",
+    "open": true,
+    "type": "checkbox",
+    "options": [
+      {"name": "Red", "counter": 7},
+      {"name": "Green", "counter": 10},
+      {"name": "Blue", "counter": 3},
+      {"name": "Brow", "counter": 12},
+      {"name": "Black", "counter": 6},
+      {"name": "White", "counter": 21}
+    ]
+  }
+]

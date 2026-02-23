@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/Host/">
+    <Project Path="Prefab.AppHost/Prefab.AppHost.csproj" />
+    <Project Path="Prefab.ServiceDefaults/Prefab.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/Modules/">
+    <Project Path="Prefab.Catalog.Api/Prefab.Catalog.Api.csproj" />
+    <Project Path="Prefab.Catalog/Prefab.Catalog.csproj" />
+  </Folder>
+  <Folder Name="/Web/">
+    <Project Path="Prefab.Web.Client/Prefab.Web.Client.csproj" />
+    <Project Path="Prefab.Web/Prefab.Web.csproj" />
+  </Folder>
+  <Project Path="Prefab.Base/Prefab.Base.csproj" Id="088b12e8-1062-4616-8b5e-c8bc8783b704" />
+  <Project Path="Prefab.Shared/Prefab.Shared.csproj" Id="d4fc160f-83ed-45b6-9292-078a95e501ca" />
+  <Project Path="Prefab.Tests/Prefab.Tests.csproj" Id="2048637a-0592-4407-8cb8-38f63251fab5" />
+  <Project Path="Prefab/Prefab.csproj" />
+</Solution>

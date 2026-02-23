@@ -1,0 +1,25 @@
+{% extends '/layouts/basic.twig' %}
+
+{% block page_header %}
+    {% include '/partials/page-header.twig' with {
+        'title': 'Shop List'
+    } %}
+{% endblock %}
+
+{% block page_body %}
+    <div class="container container--max--xl">
+        <div class="row g-custom-30">
+            <div class="col-12 col-lg-3 order-1 order-lg-0">
+                <div class="block">
+                    {% include '/partials/shop-sidebar.twig' %}
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-9">
+                <div class="block">
+                    {% include '/partials/products-view.twig' with {'shop_layout': 'list'} %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

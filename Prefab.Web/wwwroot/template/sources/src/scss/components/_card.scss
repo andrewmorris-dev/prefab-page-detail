@@ -1,0 +1,19 @@
+/*
+ * card
+ */
+
+@import '../mixins';
+
+.card {
+    @include card();
+    border: none;
+    border-radius: 0;
+    margin-bottom: 15px;
+}
+.card__header,
+.card__content {
+    padding: 25px;
+}
+.card__header {
+    padding-bottom: 0;
+}

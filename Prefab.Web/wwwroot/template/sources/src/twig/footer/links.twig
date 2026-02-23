@@ -1,0 +1,15 @@
+<div class="footer-links" data-collapse data-collapse-open-class="footer-links--open" data-collapse-item>
+    <div class="footer-links__title">
+        <h4 class="footer-links__header" data-collapse-trigger>
+            {{ title }}
+            <svg class="footer-links__header-arrow" width="9px" height="6px"><use xlink:href="images/sprite.svg#arrow-down-9x6"></use></svg>
+        </h4>
+    </div>
+    <div class="footer-links__content" data-collapse-content>
+        <ul class="footer-links__list">
+            {% for link in links %}
+                <li class="footer-links__item"><a href="{{ link.url }}" class="footer-links__link">{{ link.title }}</a></li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>

@@ -1,0 +1,21 @@
+<!-- block-testimonials -->
+<div class="block block-testimonials block--dark block-testimonials--dark">
+    <div class="block__container container container--max--xl">
+        <div class="block__title"><h2 class="decor-header decor-header--align--center">Testimonials</h2></div>
+
+        <div class="slider slider--dark slider--with-dots">
+            <div class="owl-carousel">
+                {% for testimonial in testimonials %}
+                    <div class="d-flex justify-content-center">
+                        <div class="block-testimonials__item">
+                            <div class="block-testimonials__icon"><i class="fas fa-quote-left"></i></div>
+                            <div class="block-testimonials__author">{{ testimonial.author }}</div>
+                            <div>{{ testimonial.text }}</div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+<!-- block-testimonials / end -->

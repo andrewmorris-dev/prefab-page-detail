@@ -1,0 +1,58 @@
+{% extends '/layouts/basic.twig' %}
+
+{% block page_header %}
+    {% include '/partials/page-header.twig' with {
+        'title': 'Wishlist'
+    } %}
+{% endblock %}
+
+{% block page_body %}
+    <!-- block -->
+    <div class="block">
+        <div class="container container--max--xl">
+            <div class="wishlist">
+                <table class="wishlist__table">
+                    <thead class="wishlist__header">
+                    <tr>
+                        <td class="wishlist__column wishlist__column--image">Image</td>
+                        <td class="wishlist__column wishlist__column--info">Product</td>
+                        <td class="wishlist__column wishlist__column--stock">Stock Status</td>
+                        <td class="wishlist__column wishlist__column--price">Price</td>
+                        <td class="wishlist__column wishlist__column--addtocart"></td>
+                        <td class="wishlist__column wishlist__column--remove"></td>
+                    </tr>
+                    </thead>
+                    <tbody class="wishlist__body">
+                    {% for product in products[:3] %}
+                        <tr>
+                            <td class="wishlist__column wishlist__column--image">
+                                <a href="product.html"><img srcset="{{ product.images|first }}.jpg 1x, {{ product.images|first }}@2x.jpg 2x" src="{{ product.images|first }}.jpg" alt=""></a>
+                            </td>
+                            <td class="wishlist__column wishlist__column--info">
+                                <div class="wishlist__product-category"><a href="shop-grid.html">{{ product.category }}</a></div>
+                                <div class="wishlist__product-name"><a href="product.html">{{ product.name }}</a></div>
+                                <div class="wishlist__product-rating">
+                                    {% include '/partials/rating.twig' with {'rating': product.rating} %}
+                                </div>
+                            </td>
+                            <td class="wishlist__column wishlist__column--stock">
+                                <span class="stock-badge stock-badge--in-stock">{{ product.stock }}</span>
+                            </td>
+                            <td class="wishlist__column wishlist__column--price">{{ product.price }}</td>
+                            <td class="wishlist__column wishlist__column--addtocart">
+                                <button type="button" class="btn btn-primary btn-sm">Add To Cart</button>
+                            </td>
+                            <td class="wishlist__column wishlist__column--remove">
+                                <button type="button" class="button-remove button-remove--lg">
+                                    <svg width="10px" height="10px"><use xlink:href="images/sprite.svg#cross-10"></use></svg>
+                                </button>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <!-- block / end -->
+{% endblock %}

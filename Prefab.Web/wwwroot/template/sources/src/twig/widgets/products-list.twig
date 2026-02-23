@@ -1,0 +1,32 @@
+<!-- widget-products-list -->
+<div class="widget widget--card">
+    <div class="widget__title"><h4 class="decor-header">Bestsellers</h4></div>
+    <div class="widget__body">
+        <ul class="widget-products-list">
+            {% for product in products[:5] %}
+                <li class="widget-products-list__item">
+                    <div class="widget-products-list__image">
+                        <a href=""><img srcset="{{ product.images|first }}-thumbnail.jpg 1x, {{ product.images|first }}-thumbnail@2x.jpg 2x" src="{{ product.images|first }}-thumbnail.jpg" alt=""></a>
+                    </div>
+                    <div class="widget-products-list__info">
+                        <div class="widget-products-list__category">
+                            <a href="">{{ product.category }}</a>
+                        </div>
+                        <div class="widget-products-list__name">
+                            <a href="">{{ product.name }}</a>
+                        </div>
+                        <div class="widget-products-list__price">
+                            {% if product.compare_at_price %}
+                                <span class="widget-products-list__price-new">{{ product.price }}</span>
+                                <span class="widget-products-list__price-old">{{ product.compare_at_price }}</span>
+                            {% else %}
+                                {{ product.price }}
+                            {% endif %}
+                        </div>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+<!-- widget-products-list / end -->

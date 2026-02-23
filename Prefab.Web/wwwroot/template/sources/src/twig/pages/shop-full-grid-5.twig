@@ -1,0 +1,19 @@
+{% extends '/layouts/basic.twig' %}
+
+{% block page_header %}
+    {% include '/partials/page-header.twig' with {
+        'title': 'Bedroom Set'
+    } %}
+{% endblock %}
+
+{% block page_body %}
+    <div class="block">
+        <div class="container container--max--xl">
+            <div class="row g-custom-30">
+                <div class="col">
+                    {% include '/partials/products-view.twig' with {'shop_layout': 'full-grid-5', 'products_count': 15} %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

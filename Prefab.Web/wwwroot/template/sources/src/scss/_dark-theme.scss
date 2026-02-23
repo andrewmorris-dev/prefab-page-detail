@@ -1,0 +1,78 @@
+// -------------------------
+// --- colors
+// -------------------------
+    $accent-color:          #ff4c79 !default;
+    $accent-color:          #76b1ba !default;
+    $accent-opposite-color: #fff    !default;
+
+
+
+// -------------------------
+// --- body
+// -------------------------
+    $body-link-color:       #ff7396       !default;
+    $body-link-hover-color: $accent-color !default;
+
+
+
+// -------------------------
+// --- header
+// -------------------------
+    $header-bg:            #2e3133 !default;
+    $header-font-color:    #fff    !default;
+    $header-border-bottom: none    !default;
+
+    // navigation
+    $header-arrow-color:            #737b80         !default;
+    $header-menu-icon-color:        #a1adb2         !default;
+    $header-menu-hover-icon-color:  #fff            !default;
+    $header-item-hover-bg-color:    $accent-color   !default;
+    $header-item-hover-arrow-color: rgba(#fff, .45) !default;
+
+
+
+// -------------------------
+// --- footer
+    // -------------------------
+    $footer-bg-color:              #2e3133                   !default;
+    $footer-font-color:            #fff                      !default;
+    $footer-font-alt-color:        #95a0a6                   !default;
+    $footer-border-top:            none                      !default;
+    $footer-border-bottom:         1px solid rgba(#fff, .08) !default;
+    // social icons
+    $footer-social-icon-hover-bg:  #495054                   !default;
+
+    // if screen width less than md
+    // --- details
+    $footer-details-shadow:         none                     !default;
+    $footer-details-bg-color:       #495054                  !default;
+    $footer-details-font-color:     #fff                     !default;
+    $footer-details-arrow-color:    $footer-font-alt-color   !default;
+    $footer-details-hover-bg-color: #4e5559                  !default;
+    $footer-details-divider-color:  rgba(#000, .15)          !default;
+    // --- links widget
+    $footer-links-border-radius:    2px                      !default;
+    $footer-links-hover-font-color: #fff                     !default;
+    $footer-links-hover-bg-color:   #5a6266                  !default;
+
+
+
+// -------------------------
+// --- forms
+// -------------------------
+    // footer form control
+    // --- normal
+    $footer-form-control-bg:           #495054                       !default;
+    $footer-form-control-color:        inherit                       !default;
+    $footer-form-control-border:       $footer-form-control-bg       !default;
+    $footer-form-control-shadow:       none                          !default;
+    // --- hover
+    $footer-form-control-hover-bg:     #4e5559                       !default;
+    $footer-form-control-hover-color:  inherit                       !default;
+    $footer-form-control-hover-border: $footer-form-control-hover-bg !default;
+    $footer-form-control-hover-shadow: none                          !default;
+    // --- focus
+    $footer-form-control-focus-bg:     #fff                          !default;
+    $footer-form-control-focus-color:  #333                          !default;
+    $footer-form-control-focus-border: #fff                          !default;
+    $footer-form-control-focus-shadow: none                          !default;

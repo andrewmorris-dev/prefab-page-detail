@@ -1,0 +1,33 @@
+/*
+ * forms
+ */
+
+@import '../variables';
+@import '../mixins/direction';
+
+
+label {
+    font-size: 15px;
+    margin-bottom: .4rem;
+}
+.valid-feedback {
+    color: $valid-feedback-color;
+}
+.invalid-feedback {
+    color: $invalid-feedback-color;
+}
+
+.form-check {
+    padding-left: 0;
+
+    @include direction {
+        #{$padding-inline-start}: 1.25rem;
+    }
+}
+.form-check-input {
+    margin-left: 0;
+
+    @include direction {
+        #{$margin-inline-start}: -1.25rem;
+    }
+}

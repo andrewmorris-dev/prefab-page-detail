@@ -1,0 +1,116 @@
+/*
+ * slider
+ */
+
+@import '../variables';
+@import '../mixins/direction';
+
+
+.slider--with-dots .owl-carousel {
+    .owl-dots {
+        margin-top: 20px;
+        display: flex;
+        justify-content: center;
+    }
+    button.owl-dot {
+        display: block;
+
+        &:focus {
+            outline: none;
+        }
+    }
+    button.owl-dot span {
+        display: block;
+        width: 12px;
+        height: 12px;
+        margin: 5px;
+        background-color: $slider-dot-color;
+        border-radius: 6px;
+    }
+    button.owl-dot:hover span {
+        background-color: $slider-dot-hover-color;
+    }
+    button.owl-dot.active span {
+        background-color: $slider-dot-active-color;
+    }
+}
+
+.slider--with-arrows .owl-carousel {
+    .owl-nav button.owl-prev,
+    .owl-nav button.owl-next {
+        display: block;
+        width: 34px;
+        height: 37px;
+        position: absolute;
+        top: calc(50% - 18px);
+        border-radius: 1.5px;
+        background-color: $slider-button-bg-color;
+        color: $slider-button-arrow-color;
+        fill: currentColor;
+
+        &:focus {
+            outline: none;
+        }
+        &:not(.disabled):hover {
+            background-color: $slider-button-hover-bg-color;
+            color: $slider-button-hover-arrow-color;
+        }
+        &:not(.disabled):active {
+            background-color: $slider-button-active-bg-color;
+            color: $slider-button-active-arrow-color;
+        }
+
+        svg {
+            position: absolute;
+            display: block;
+            top: calc(50% - 6.5px);
+
+            @include direction {
+                transform: scaleX($transform-direction);
+            }
+        }
+
+        &.disabled {
+            background-color: $slider-button-disabled-bg-color;
+            color: $slider-button-disabled-arrow-color;
+            cursor: default;
+        }
+    }
+    .owl-nav button.owl-prev {
+        @include direction {
+            #{$inset-inline-start}: -8px;
+        }
+
+        svg {
+            @include direction {
+                #{$inset-inline-end}: calc(50% - 3px);
+            }
+        }
+    }
+    .owl-nav button.owl-next {
+        @include direction {
+            #{$inset-inline-end}: -8px;
+        }
+
+        svg {
+            @include direction {
+                #{$inset-inline-start}: calc(50% - 3px);
+            }
+        }
+    }
+}
+
+
+.slider--dark {
+    &.slider--with-dots .owl-carousel {
+        button.owl-dot span {
+            background-color: $slider-dot-dark-color;
+        }
+        button.owl-dot:hover span {
+            background-color: $slider-dot-dark-hover-color;
+        }
+        button.owl-dot.active span {
+            background-color: $slider-dot-dark-active-color;
+        }
+    }
+}

@@ -1,0 +1,21 @@
+{% set post_card_layout = post_card_layout|default('default') %}
+
+<div class="post-card post-card--layout--{{ post_card_layout }}">
+    <div class="post-card__image">
+        <a href="post.html">
+            <img srcset="{{ post.image }}.jpg 1x, {{ post.image }}@2x.jpg 2x" src="{{ post.image }}.jpg" alt="">
+        </a>
+    </div>
+    <div class="post-card__info">
+        <div class="post-card__date">{{ post.date }}</div>
+        <div class="post-card__name">
+            <a class="post-card__name-link" href="post.html">{{ post.name }}</a>
+        </div>
+        <div class="post-card__description">
+            Lorem ipsum dolor sit amet, consectetur adipisi nel
+            elit, sed do eiusmod tempor incididunt ut labore et
+            dolore magna aliqua.
+        </div>
+        <a href="post.html" class="btn btn-primary btn-xs post-card__read-more">Read More</a>
+    </div>
+</div>

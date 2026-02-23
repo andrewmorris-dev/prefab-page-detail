@@ -1,0 +1,13 @@
+{% extends '/layouts/basic.twig' %}
+
+{% block page_header %}
+    {% include '/partials/page-header.twig' with {
+        'title': 'About Us'
+    } %}
+{% endblock %}
+
+{% block page_body %}
+    {% include '/blocks/gallery.twig' %}
+    {% include '/blocks/teammates.twig' %}
+    {% include '/blocks/testimonials.twig' %}
+{% endblock %}

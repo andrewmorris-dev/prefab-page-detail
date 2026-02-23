@@ -1,0 +1,12 @@
+[
+  {"name": "Shipping Information", "questions": [
+    {"question": "What shipping methods are available?"},
+    {"question": "How long is the delivery time?"},
+    {"question": "How can I track my order?"},
+    {"question": "How can I return the goods?"}
+  ]},
+  {"name": "Payment Information", "questions": [
+    {"question": "How is the payment order?"},
+    {"question": "What payment methods are available?"}
+  ]}
+]

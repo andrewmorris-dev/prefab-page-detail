@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <NoDefaultLaunchSettingsFile>true</NoDefaultLaunchSettingsFile>
+    <StaticWebAssetProjectMode>Default</StaticWebAssetProjectMode>
+    <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.0-rc.2.25502.107" />
+  </ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="Telerik.UI.for.Blazor" Version="11.3.0" PrivateAssets="none" />
+	</ItemGroup>
+	<ItemGroup>
+	  <Folder Include="Components\" />
+	</ItemGroup>
+	<ItemGroup>
+	  <ProjectReference Include="..\Prefab.Base\Prefab.Base.csproj" />
+	  <ProjectReference Include="..\Prefab.Shared\Prefab.Shared.csproj" />
+	</ItemGroup>
+</Project>

@@ -1,0 +1,162 @@
+[
+  {
+    "type": "link",
+    "title": "Home",
+    "url": "index.html"
+  },
+  {
+    "type": "link",
+    "title": "Categories",
+    "url": "",
+    "megamenu": [
+      [
+        {"type": "link", "title": "Living Room", "url": "", "menu": [
+          {"type": "link", "title": "Sofas", "url": ""},
+          {"type": "link", "title": "Sectional Sofas", "url": ""},
+          {"type": "link", "title": "Coffee Tables", "url": ""},
+          {"type": "link", "title": "TV Stands", "url": ""},
+          {"type": "link", "title": "Living Room Sets", "url": ""}
+        ]},
+        {"type": "link", "title": "Bedroom", "url": "", "menu": [
+          {"type": "link", "title": "Beds", "url": ""},
+          {"type": "link", "title": "Headboards", "url": ""},
+          {"type": "link", "title": "Nightstands", "url": ""},
+          {"type": "link", "title": "Dressers", "url": ""},
+          {"type": "link", "title": "Mirrored Dressers", "url": ""},
+          {"type": "link", "title": "Chest of Drawers", "url": ""}
+        ]}
+      ],
+      [
+        {"type": "link", "title": "Accent Furniture", "url": "", "menu": [
+          {"type": "link", "title": "Accent Chairs", "url": ""},
+          {"type": "link", "title": "Accent Tables", "url": ""},
+          {"type": "link", "title": "End and Side Tables", "url": ""},
+          {"type": "link", "title": "Console Tables", "url": ""},
+          {"type": "link", "title": "Accent Cabinets", "url": ""},
+          {"type": "link", "title": "Benches", "url": ""},
+          {"type": "link", "title": "Bar Cart", "url": ""}
+        ]},
+        {"type": "link", "title": "Home Office", "url": "", "menu": [
+          {"type": "link", "title": "Desks", "url": ""},
+          {"type": "link", "title": "Office Chairs", "url": ""},
+          {"type": "link", "title": "Bookcases", "url": ""},
+          {"type": "link", "title": "Office Storage", "url": ""}
+        ]}
+      ],
+      [
+        {"type": "link", "title": "Kitchen & Dining", "url": "", "menu": [
+          {"type": "link", "title": "Tables", "url": ""},
+          {"type": "link", "title": "Chairs", "url": ""},
+          {"type": "link", "title": "Bar Stools", "url": ""},
+          {"type": "link", "title": "Benches", "url": ""},
+          {"type": "link", "title": "Storage", "url": ""},
+          {"type": "link", "title": "Bar Furniture", "url": ""},
+          {"type": "link", "title": "Sets", "url": ""}
+        ]},
+        {"type": "link", "title": "Bathroom", "url": "", "menu": [
+          {"type": "link", "title": "Vanities", "url": ""},
+          {"type": "link", "title": "Storage", "url": ""},
+          {"type": "link", "title": "Mirrors", "url": ""},
+          {"type": "link", "title": "Vanity Lighting", "url": ""}
+        ]}
+      ],
+      [
+        {"type": "link", "title": "Mattresses", "url": "", "menu": [
+          {"type": "link", "title": "Memory Foam", "url": ""},
+          {"type": "link", "title": "Innerspring", "url": ""},
+          {"type": "link", "title": "Hybrid", "url": ""},
+          {"type": "link", "title": "Power Bases", "url": ""},
+          {"type": "link", "title": "Shop All Mattresses", "url": ""}
+        ]},
+        {"type": "link", "title": "Kids", "url": "", "menu": [
+          {"type": "link", "title": "Bedroom Sets", "url": ""},
+          {"type": "link", "title": "Headboards", "url": ""},
+          {"type": "link", "title": "Nightstands", "url": ""},
+          {"type": "link", "title": "Dressers", "url": ""},
+          {"type": "link", "title": "Playroom", "url": ""},
+          {"type": "link", "title": "Tables and Chairs", "url": ""}
+        ]}
+      ]
+    ]
+  },
+  {
+    "type": "link",
+    "title": "Shop",
+    "url": "shop-grid.html",
+    "menu": [
+      {
+        "type": "link",
+        "title": "Shop",
+        "url": "shop-grid.html",
+        "menu": [
+          {"type": "link", "title": "Shop Grid", "url": "shop-grid.html"},
+          {"type": "link", "title": "Shop Full Grid 5", "url": "shop-full-grid-5.html"},
+          {"type": "link", "title": "Shop List", "url": "shop-list.html"},
+          {"type": "link", "title": "Shop Left Sidebar", "url": "shop-left-sidebar.html"},
+          {"type": "link", "title": "Shop Right Sidebar", "url": "shop-right-sidebar.html"}
+        ]
+      },
+      {"type": "link", "title": "Product", "url": "product.html"},
+      {"type": "link", "title": "Cart", "url": "cart.html"},
+      {"type": "link", "title": "Checkout", "url": "checkout.html"},
+      {"type": "link", "title": "My Account", "url": "account.html"},
+      {"type": "link", "title": "Track Order", "url": "track-order.html"},
+      {"type": "link", "title": "Wishlist", "url": "wishlist.html"},
+      {"type": "link", "title": "Compare", "url": "compare.html"}
+    ]
+  },
+  {
+    "type": "link",
+    "title": "Blog",
+    "url": "blog.html",
+    "menu": [
+      {"type": "link", "title": "Blog Grid", "url": "blog.html"},
+      {"type": "link", "title": "Blog List", "url": "blog-list.html"},
+      {"type": "link", "title": "Blog Left Sidebar", "url": "blog-left-sidebar.html"},
+      {"type": "link", "title": "Post", "url": "post.html"}
+    ]
+  },
+  {
+    "type": "link",
+    "title": "Pages",
+    "url": "about-us.html",
+    "menu": [
+      {"type": "link", "title": "About Us", "url": "about-us.html"},
+      {"type": "link", "title": "Contact Us", "url": "contact-us.html"},
+      {"type": "link", "title": "404", "url": "404.html"},
+      {"type": "link", "title": "Terms And Conditions", "url": "terms-and-conditions.html"},
+      {"type": "link", "title": "FAQ", "url": "faq.html"},
+      {"type": "link", "title": "Components", "url": "components.html"},
+      {"type": "link", "title": "Typography", "url": "typography.html"}
+    ]
+  },
+  {"type": "link", "title": "Contact Us", "url": "contact-us.html"},
+  {"type": "link", "title": "Buy Theme", "url": "https://themeforest.net/item/meblya-responsive-ecommerce-html-template/23181513"},
+  {"type": "divider", "context": "mobile"},
+  {"type": "link", "title": "Wishlist", "url": "wishlist.html", "counter": 5, "context": "mobile"},
+  {"type": "link", "title": "Compare", "url": "compare.html", "counter": 2, "context": "mobile"},
+  {"type": "link", "title": "My Account", "url": "account.html", "context": "mobile"},
+  {"type": "link", "title": "Track Order", "url": "track-order.html", "context": "mobile"},
+  {
+    "type": "select",
+    "title": "Language",
+    "value": "EN",
+    "menu": [
+      {"type": "link", "title": "English", "url": ""},
+      {"type": "link", "title": "German", "url": ""},
+      {"type": "link", "title": "French", "url": ""}
+    ],
+    "context": "mobile"
+  },
+  {
+    "type": "select",
+    "title": "Currency",
+    "value": "USD",
+    "menu": [
+      {"type": "link", "title": "US Dollar", "url": ""},
+      {"type": "link", "title": "Pound Sterling", "url": ""},
+      {"type": "link", "title": "Euro", "url": ""}
+    ],
+    "context": "mobile"
+  }
+]

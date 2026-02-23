@@ -1,0 +1,11 @@
+@if (ChildContent is not null)
+{
+	<div class="products-list__item">
+		@ChildContent
+	</div>
+}
+
+@code {
+	[Parameter]
+	public RenderFragment? ChildContent { get; set; }
+}

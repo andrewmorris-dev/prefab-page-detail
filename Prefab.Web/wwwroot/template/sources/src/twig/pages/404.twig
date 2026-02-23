@@ -1,0 +1,35 @@
+{% extends '/layouts/basic.twig' %}
+
+{% block page_header %}
+    {% include '/partials/page-header.twig' with {
+        'title': 'Page Not Found'
+    } %}
+{% endblock %}
+
+{% block page_body %}
+    <!-- block -->
+    <div class="block">
+        <div class="container container--max--xl">
+            <div class="not-found">
+                <div class="not-found__404">404</div>
+
+                <p class="not-found__text">
+                    We can't seem to find the page you're looking for.<br>
+                    Try to use the search.
+                </p>
+
+                <form class="not-found__search">
+                    <input type="text" class="not-found__search-input form-control form-control--body form-control-lg" placeholder="Search Query...">
+                    <button type="submit" class="not-found__search-button btn btn-primary btn-lg">Search</button>
+                </form>
+
+                <p class="not-found__text">
+                    Or go to the home page to start over.
+                </p>
+
+                <a class="btn btn-secondary" href="index.html">Go To Home Page</a>
+            </div>
+        </div>
+    </div>
+    <!-- block / end -->
+{% endblock %}

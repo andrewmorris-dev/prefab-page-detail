@@ -1,0 +1,87 @@
+{% extends '/layouts/basic.twig' %}
+
+{% block page_header %}
+    {% include '/partials/page-header.twig' with {
+        'title': 'Comparison'
+    } %}
+{% endblock %}
+
+{% block page_body %}
+    {% set products = products[:3] %}
+
+    <div class="block">
+        <div class="container container--max--xl">
+            <div class="comparison">
+                <table>
+                    <tbody>
+                    <tr>
+                        <th>Product</th>
+                        {% for product in products %}
+                            <td>
+                                <a class="comparison__product-link" href="product.html">
+                                    <div class="comparison__product-image">
+                                        <img srcset="{{ product.images|first }}.jpg 1x, {{ product.images|first }}@2x.jpg 2x" src="{{ product.images|first }}.jpg" alt="">
+                                    </div>
+                                    <div class="comparison__product-name">{{ product.name }}</div>
+                                    <div class="comparison__product-rating">
+                                        {% include '/partials/rating.twig' with {'rating': product.rating} %}
+                                    </div>
+                                </a>
+                            </td>
+                        {% endfor %}
+                    </tr>
+                    <tr>
+                        <th>Availability</th>
+                        {% for product in products %}
+                            <td><span class="stock-badge stock-badge--in-stock">In Stock</span></td>
+                        {% endfor %}
+                    </tr>
+                    <tr>
+                        <th>Price</th>
+                        {% for product in products %}
+                            <td>{{ product.price }}</td>
+                        {% endfor %}
+                    </tr>
+                    <tr>
+                        <th>Add To Cart</th>
+                        {% for product in products %}
+                            <td><button class="btn btn-primary">Add To Cart</button></td>
+                        {% endfor %}
+                    </tr>
+                    <tr>
+                        <th>SKU</th>
+                        {% for product in products %}
+                            <td>{{ product.features.sku }}</td>
+                        {% endfor %}
+                    </tr>
+                    <tr>
+                        <th>Weight</th>
+                        {% for product in products %}
+                            <td>{{ product.features.weight }}</td>
+                        {% endfor %}
+                    </tr>
+                    <tr>
+                        <th>Color</th>
+                        {% for product in products %}
+                            <td>{{ product.features.color }}</td>
+                        {% endfor %}
+                    </tr>
+                    <tr>
+                        <th>Material</th>
+                        {% for product in products %}
+                            <td>{{ product.features.material }}</td>
+                        {% endfor %}
+                    </tr>
+                    <tr>
+                        <th></th>
+                        {% for product in products %}
+                            <td><button class="btn btn-secondary btn-sm">Remove</button></td>
+                        {% endfor %}
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}

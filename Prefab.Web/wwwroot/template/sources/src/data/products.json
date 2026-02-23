@@ -1,0 +1,218 @@
+[
+  {
+    "name": "Aluminum Chandelier",
+    "category": "Chandeliers",
+    "sale": false,
+    "new": false,
+    "price": "$249.00",
+    "rating": 3,
+    "reviews": 15,
+    "stock": "In Stock",
+    "images": [
+      "images/products/product1-1",
+      "images/products/product1-2",
+      "images/products/product1-3"
+    ],
+    "features": {
+      "sku": "83690/32",
+      "weight": "15 Kg",
+      "color": "Red",
+      "material": "Wood"
+    }
+  },
+  {
+    "name": "Bedside Lamp",
+    "category": "Lamps",
+    "sale": true,
+    "new": false,
+    "price": "$321.54",
+    "compare_at_price": "$419.00",
+    "rating": 4,
+    "reviews": 7,
+    "stock": "In Stock",
+    "images": [
+      "images/products/product2-1"
+    ],
+    "features": {
+      "sku": "83590/15",
+      "weight": "7 Kg",
+      "color": "Brown",
+      "material": "Plastic"
+    }
+  },
+  {
+    "name": "Wooden Closet",
+    "category": "Cabinets",
+    "sale": false,
+    "new": false,
+    "price": "$1199.00",
+    "rating": 2,
+    "reviews": 3,
+    "stock": "In Stock",
+    "images": [
+      "images/products/product3-1"
+    ],
+    "features": {
+      "sku": "1590/78",
+      "weight": "11 Kg",
+      "color": "Gray",
+      "material": "Metal"
+    }
+  },
+  {
+    "name": "Monero Chair",
+    "category": "Wooden Chairs",
+    "sale": false,
+    "new": false,
+    "price": "$94.00",
+    "rating": 0,
+    "reviews": 0,
+    "images": [
+      "images/products/product4-1"
+    ]
+  },
+  {
+    "name": "Shoe Cabinet",
+    "category": "Shoe Racks",
+    "sale": false,
+    "new": false,
+    "price": "$399.00",
+    "rating": 4,
+    "reviews": 1,
+    "images": [
+      "images/products/product5-1"
+    ]
+  },
+  {
+    "name": "Stylish Armchair",
+    "category": "Armchairs",
+    "sale": false,
+    "new": false,
+    "price": "$154.00",
+    "rating": 3,
+    "reviews": 8,
+    "images": [
+      "images/products/product6-1"
+    ]
+  },
+  {
+    "name": "White Sofa",
+    "category": "Fabric Sofas",
+    "sale": false,
+    "new": true,
+    "price": "$733.00",
+    "rating": 3,
+    "reviews": 4,
+    "images": [
+      "images/products/product7-1"
+    ]
+  },
+  {
+    "name": "Black Leather Chair",
+    "category": "Armchairs",
+    "sale": false,
+    "new": false,
+    "price": "$215.00",
+    "rating": 0,
+    "reviews": 0,
+    "images": [
+      "images/products/product8-1"
+    ]
+  },
+  {
+    "name": "Magic Lamp",
+    "category": "Decor",
+    "sale": false,
+    "new": false,
+    "price": "$53.00",
+    "rating": 0,
+    "reviews": 0,
+    "images": [
+      "images/products/product9-1"
+    ]
+  },
+  {
+    "name": "Meridian Day",
+    "category": "Beds",
+    "sale": false,
+    "new": false,
+    "price": "$2,199.00",
+    "rating": 5,
+    "reviews": 10,
+    "images": [
+      "images/products/product10-1"
+    ]
+  },
+  {
+    "name": "4-Section Bookcase",
+    "category": "Bookshelves",
+    "sale": false,
+    "new": false,
+    "price": "$129.00",
+    "rating": 3,
+    "reviews": 6,
+    "images": [
+      "images/products/product11-1"
+    ]
+  },
+  {
+    "name": "Round Stool",
+    "category": "Stools",
+    "sale": false,
+    "new": false,
+    "price": "$15.00",
+    "rating": 2,
+    "reviews": 8,
+    "images": [
+      "images/products/product12-1"
+    ]
+  },
+  {
+    "name": "Fabric Chair",
+    "category": "Armchairs",
+    "sale": false,
+    "new": false,
+    "price": "$247.00",
+    "rating": 1,
+    "reviews": 12,
+    "images": [
+      "images/products/product13-1"
+    ]
+  },
+  {
+    "name": "Wooden Stool",
+    "category": "Stools",
+    "sale": false,
+    "new": false,
+    "price": "$17.00",
+    "rating": 4,
+    "reviews": 2,
+    "images": [
+      "images/products/product14-1"
+    ]
+  },
+  {
+    "name": "Treasure Chest",
+    "category": "Decor",
+    "sale": false,
+    "new": false,
+    "price": "$65.00",
+    "rating": 4,
+    "reviews": 14,
+    "images": [
+      "images/products/product15-1"
+    ]
+  },
+  {
+    "name": "Luxurious Chair",
+    "category": "Wooden Chair",
+    "sale": false,
+    "new": false,
+    "price": "$184.00",
+    "rating": 0,
+    "reviews": 0,
+    "images": [
+      "images/products/product16-1"
+    ]
+  }
+]

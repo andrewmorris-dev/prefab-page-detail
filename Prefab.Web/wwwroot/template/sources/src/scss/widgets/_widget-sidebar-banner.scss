@@ -1,0 +1,17 @@
+/*
+ * widget-sidebar-banner
+ */
+
+.widget-sidebar-banner {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    height: 350px;
+
+    img {
+        position: absolute;
+        left: 50%; // SKIP-RTL
+        transform: translateX(-50%); // SKIP-RTL
+        height: 100%;
+    }
+}

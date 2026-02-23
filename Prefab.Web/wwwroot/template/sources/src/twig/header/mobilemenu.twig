@@ -1,0 +1,45 @@
+{% set level = level|default(1) %}
+<ul class="mobilemenu__links mobilemenu__links--level--{{ level }}" {% if level == 1 %} data-collapse data-collapse-open-class="mobilemenu__item--open" {% endif %}>
+    {% for item in menu %}
+        {% if item.type == 'divider' %}
+            <li class="mobilemenu__divider"></li>
+        {% else %}
+            <li class="mobilemenu__item {% if item.menu or item.megamenu %} mobilemenu__item--has-children {% endif %}" data-collapse-item>
+                {% if item.type == 'select' %}
+                    <button type="button" class="mobilemenu__link mobilemenu__expander" data-collapse-trigger>
+                        {{ item.title }}{#
+                        #}{% if item.value %}: <span class="mobilemenu__value">{{ item.value }}</span>{% endif %}{#
+                        #}{% if item.counter %}<span class="mobilemenu__counter">{{ item.counter }}</span>{% endif %}
+                    </button>
+                {% else %}
+                    <a class="mobilemenu__link" href="{{ item.url }}">
+                        {{ item.title }}{#
+                        #}{% if item.value %}: <span class="mobilemenu__value">{{ item.value }}</span>{% endif %}{#
+                        #}{% if item.counter %}<span class="mobilemenu__counter">{{ item.counter }}</span>{% endif %}
+                    </a>
+                {% endif %}
+
+
+                {% if item.menu or item.megamenu %}
+                    <button type="button" class="mobilemenu__arrow mobilemenu__expander {% if item.type == 'select' %} mobilemenu__arrow--decorative {% endif %}" data-collapse-trigger>
+                        <svg width="6px" height="9px"><use xlink:href="images/sprite.svg#arrow-left-6x9"></use></svg>
+                    </button>
+
+                    <div class="mobilemenu__sub-links" data-collapse-content>
+                        {% if item.menu %}
+                            {% include '/header/mobilemenu.twig' with {'menu': item.menu, 'level': level + 1} %}
+                        {% else %}
+                            {% set item_menu = [] %}
+
+                            {% for submenu in item.megamenu %}
+                                {% set item_menu = item_menu|merge(submenu) %}
+                            {% endfor %}
+
+                            {% include '/header/mobilemenu.twig' with {'menu': item_menu, 'level': level + 1} %}
+                        {% endif %}
+                    </div>
+                {% endif %}
+            </li>
+        {% endif %}
+    {% endfor %}
+</ul>

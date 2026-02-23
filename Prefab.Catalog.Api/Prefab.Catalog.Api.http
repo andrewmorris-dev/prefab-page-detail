@@ -1,0 +1,6 @@
+@Prefab.Catalog.Api_HostAddress = http://localhost:5078
+
+GET {{Prefab.Catalog.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,58 @@
+<div class="footer">
+    <div class="container container--max--xl">
+        <div class="row g-custom-30">
+            <div class="col">
+                <div class="footer__widgets">
+                    <div class="row g-custom-30 justify-content-between">
+                        <div class="col-12 col-lg-4 col-sm-6 footer__aboutus">
+                            {% include '/footer/aboutus.twig' %}
+                        </div>
+                        <div class="col-12 col-lg-2 col-sm-6 col-md-3">
+                            {% include '/footer/links.twig' with {
+                                'title': 'Information',
+                                'links': [
+                                    {'title': 'About Us'},
+                                    {'title': 'Delivery Information'},
+                                    {'title': 'Privacy Policy'},
+                                    {'title': 'Brands'},
+                                    {'title': 'Contact Us'},
+                                    {'title': 'Returns'},
+                                    {'title': 'Site Map'}
+                                ]
+                            } %}
+                        </div>
+                        <div class="col-12 col-lg-2 col-sm-6 col-md-3">
+                            {% include '/footer/links.twig' with {
+                                'title': 'My Account',
+                                'links': [
+                                    {'title': 'My Account'},
+                                    {'title': 'Order History'},
+                                    {'title': 'Wish List'},
+                                    {'title': 'Newsletter'},
+                                    {'title': 'Specials'},
+                                    {'title': 'Gift Certificates'},
+                                    {'title': 'Affiliate'}
+                                ]
+                            } %}
+                        </div>
+                        <div class="col-12 col-lg-4 footer__followus">
+                            {% include '/footer/followus.twig' %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row g-custom-30 justify-content-between">
+            <div class="col-12 col-sm-auto">
+                <div class="copyright">
+                    <!-- copyright -->
+                    <a href="">{{ theme.name }}</a> by <a href="">{{ theme.author.name }}</a>
+                    <!-- copyright / end -->
+                </div>
+            </div>
+            <div class="footer__payments col-auto">
+                <img srcset="images/payments.png 1x, images/payments@2x.png 2x" src="images/payments.png" alt="">
+            </div>
+        </div>
+    </div>
+</div>

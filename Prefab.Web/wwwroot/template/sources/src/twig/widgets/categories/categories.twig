@@ -1,0 +1,10 @@
+<!-- widget-categories -->
+<div class="widget widget--card">
+    <div class="widget__title"><h4 class="decor-header">Categories</h4></div>
+    <div class="widget__body">
+        <div class="widget-categories" data-collapse data-collapse-open-class="widget-categories__item--open">
+            {% include '/widgets/categories/list.twig' with {'categories': categories} %}
+        </div>
+    </div>
+</div>
+<!-- widget-categories / end -->

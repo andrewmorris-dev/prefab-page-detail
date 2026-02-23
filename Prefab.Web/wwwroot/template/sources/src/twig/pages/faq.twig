@@ -1,0 +1,38 @@
+{% extends '/layouts/basic.twig' %}
+
+{% block page_header %}
+    {% include '/partials/page-header.twig' with {
+        'title': 'Frequently Asked Questions'
+    } %}
+{% endblock %}
+
+{% block page_body %}
+    <!-- block -->
+    <div class="block">
+        <div class="container container--max--xl" data-collapse data-collapse-open-class="toggle--open">
+            {% for section in faq %}
+                <div class="{% if not loop.last %} pb-5 {% endif %}">
+                    <h4 class="pb-2">{{ section.name }}</h4>
+                    {% for question in section.questions %}
+                        <div class="card toggle {% if i == 0 %} toggle--open {% endif %}" data-collapse-item>
+                            <h4 class="toggle__title">
+                                <button data-collapse-trigger>
+                                    {{ question.question }}
+                                    <svg width="6px" height="9px"><use xlink:href="images/sprite.svg#arrow-left-6x9"></use></svg>
+                                </button>
+                            </h4>
+                            <div class="toggle__body" data-collapse-content>
+                                <div class="toggle__content">
+                                    Vivamus vehicula justo eget urna tincidunt lacinia. Phasellus sit amet leo lacus. Donec quis risus quam. Nullam
+                                    vitae nunc posuere, hendrerit quam scelerisque, cursus quam. Fusce sodales eros quis nisl molestie, vitae
+                                    feugiat lacus lacinia. Quisque vulputate fringilla mattis.
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+    <!-- block / end -->
+{% endblock %}

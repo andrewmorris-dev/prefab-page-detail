@@ -1,0 +1,31 @@
+/*
+ * rating
+ */
+
+@import '../variables';
+@import '../mixins/direction';
+
+.rating__body {
+    display: flex;
+}
+.rating__star {
+    & + & {
+        @include direction {
+            #{$margin-inline-start}: 3px;
+        }
+    }
+}
+.rating__fill {
+    fill: $rating-star-default-color;
+}
+.rating__stroke {
+    fill: $rating-star-default-stroke-color;
+}
+.rating__star--active {
+    .rating__fill {
+        fill: $rating-star-active-color;
+    }
+    .rating__stroke {
+        fill: $rating-star-active-stroke-color;
+    }
+}

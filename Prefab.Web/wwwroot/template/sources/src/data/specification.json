@@ -1,0 +1,15 @@
+{
+  "General": {
+    "Material": "Aluminium, Plastic",
+    "Color": "Metallic gray",
+    "Type": "Pendant lamp",
+    "Mount": "2 screws",
+    "Number of sockets": "1",
+    "Socket": "E14"
+  },
+  "Dimensions": {
+    "Length": "99 mm",
+    "Width": "207 mm",
+    "Height": "208 mm"
+  }
+}

@@ -1,0 +1,184 @@
+/*
+ * products-list
+ */
+@use 'sass:math';
+
+.products-list--layout--grid {
+    $margin: 7px;
+    $columns: 4;
+
+    display: flex;
+    flex-wrap: wrap;
+    margin: (-$margin);
+
+    .products-list__item {
+        flex-shrink: 0;
+        margin: $margin;
+        width: calc(#{math.div(100%, $columns)} - #{$margin * 2});
+        display: flex;
+    }
+
+
+
+    @media (min-width: 576px) and (max-width: 767px) {
+        $margin: 7px;
+        $columns: 3;
+
+        margin: (-$margin);
+
+        .products-list__item {
+            margin: $margin;
+            width: calc(#{math.div(100%, $columns)} - #{$margin * 2});
+        }
+    }
+    @media (max-width: 575px) and (min-width: 401px) {
+        $margin: 7px;
+        $columns: 2;
+
+        margin: (-$margin);
+
+        .products-list__item {
+            margin: $margin;
+            width: calc(#{math.div(100%, $columns)} - #{$margin * 2});
+        }
+    }
+    @media (max-width: 400px) {
+        $margin: 7px;
+        $columns: 1;
+
+        margin: (-$margin);
+
+        .products-list__item {
+            margin: $margin;
+            width: calc(#{math.div(100%, $columns)} - #{$margin * 2});
+        }
+    }
+}
+
+
+.products-list--layout--full-grid-4 {
+    $margin: 7px;
+    $columns: 4;
+
+    display: flex;
+    flex-wrap: wrap;
+    margin: (-$margin);
+
+    .products-list__item {
+        flex-shrink: 0;
+        margin: $margin;
+        width: calc(#{math.div(100%, $columns)} - #{$margin * 2});
+        display: flex;
+    }
+
+    @media (min-width: 768px) and (max-width: 991px) {
+        $columns: 3;
+
+        .products-list__item {
+            width: calc(#{math.div(100%, $columns)} - #{$margin * 2});
+        }
+    }
+    @media (min-width: 420px) and (max-width: 767px) {
+        $columns: 2;
+
+        .products-list__item {
+            width: calc(#{math.div(100%, $columns)} - #{$margin * 2});
+        }
+    }
+    @media (max-width: 419px) {
+        $columns: 1;
+
+        .products-list__item {
+            width: calc(#{math.div(100%, $columns)} - #{$margin * 2});
+        }
+    }
+}
+.products-list--layout--full-grid-5 {
+    $margin: 7px;
+    $columns: 5;
+
+    display: flex;
+    flex-wrap: wrap;
+    margin: (-$margin);
+
+    .products-list__item {
+        flex-shrink: 0;
+        margin: $margin;
+        width: calc(#{math.div(100%, $columns)} - #{$margin * 2});
+        display: flex;
+    }
+    @media (min-width: 992px) and (max-width: 1199px) {
+        $columns: 4;
+
+        .products-list__item {
+            width: calc(#{math.div(100%, $columns)} - #{$margin * 2});
+        }
+    }
+    @media (min-width: 768px) and (max-width: 991px) {
+        $columns: 3;
+
+        .products-list__item {
+            width: calc(#{math.div(100%, $columns)} - #{$margin * 2});
+        }
+    }
+    @media (min-width: 420px) and (max-width: 767px) {
+        $columns: 2;
+
+        .products-list__item {
+            width: calc(#{math.div(100%, $columns)} - #{$margin * 2});
+        }
+    }
+    @media (max-width: 419px) {
+        $columns: 1;
+
+        .products-list__item {
+            width: calc(#{math.div(100%, $columns)} - #{$margin * 2});
+        }
+    }
+}
+.products-list--layout--grid-3 {
+    $margin: 7px;
+    $columns: 3;
+
+    display: flex;
+    flex-wrap: wrap;
+    margin: (-$margin);
+
+    .products-list__item {
+        flex-shrink: 0;
+        margin: $margin;
+        width: calc(#{math.div(100%, $columns)} - #{$margin * 2});
+        display: flex;
+    }
+
+    @media (min-width: 420px) and (max-width: 767px) {
+        $columns: 2;
+
+        .products-list__item {
+            width: calc(#{math.div(100%, $columns)} - #{$margin * 2});
+        }
+    }
+    @media (max-width: 419px) {
+        $columns: 1;
+
+        .products-list__item {
+            width: calc(#{math.div(100%, $columns)} - #{$margin * 2});
+        }
+    }
+}
+
+
+
+
+
+.products-list--layout--list {
+    $margin: 7px;
+    display: flex;
+    flex-direction: column;
+    margin: (-$margin);
+
+    .products-list__item {
+        margin: $margin;
+    }
+}
+

@@ -1,0 +1,24 @@
+/*
+ * page
+ */
+
+.page__header {
+    height: 180px;
+}
+.page__header-breadcrumbs {
+    margin-bottom: 12px;
+}
+.page__header-title {}
+
+
+@media (max-width: 991px) {
+    .page__header {
+        height: auto;
+    }
+    .page__header-breadcrumbs {
+        margin-bottom: 0;
+    }
+    .page__header-title {
+        margin: 2px 0 32px;
+    }
+}

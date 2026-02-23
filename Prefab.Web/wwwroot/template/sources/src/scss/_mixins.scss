@@ -1,0 +1,187 @@
+@import 'variables';
+@import 'mixins/direction';
+
+
+@mixin card() {
+    background-color: #fff;
+    box-shadow: $card-shadow;
+}
+
+@mixin form-control() {
+    border: 1px solid rgba(#000, .15);
+    font-size: 14px;
+    height: 36px;
+    border-radius: 2px;
+}
+
+
+
+// -------------------------
+// --- headers
+// -------------------------
+@mixin header-h1() {
+    font-family: $h1-font-family;
+    font-size: $h1-font-size;
+    font-weight: $h1-font-weight;
+    font-style: $h1-font-style;
+    letter-spacing: $h1-letter-spacing;
+    line-height: $h1-line-height;
+    text-transform: $h1-text-transform;
+}
+@mixin header-h2() {
+    font-family: $h2-font-family;
+    font-size: $h2-font-size;
+    font-weight: $h2-font-weight;
+    font-style: $h2-font-style;
+    letter-spacing: $h2-letter-spacing;
+    line-height: $h2-line-height;
+    text-transform: $h2-text-transform;
+}
+@mixin header-h3() {
+    font-family: $h3-font-family;
+    font-size: $h3-font-size;
+    font-weight: $h3-font-weight;
+    font-style: $h3-font-style;
+    letter-spacing: $h3-letter-spacing;
+    line-height: $h3-line-height;
+    text-transform: $h3-text-transform;
+}
+@mixin header-h4() {
+    font-family: $h4-font-family;
+    font-size: $h4-font-size;
+    font-weight: $h4-font-weight;
+    font-style: $h4-font-style;
+    letter-spacing: $h4-letter-spacing;
+    line-height: $h4-line-height;
+    text-transform: $h4-text-transform;
+}
+@mixin header-h5() {
+    font-family: $h5-font-family;
+    font-size: $h5-font-size;
+    font-weight: $h5-font-weight;
+    font-style: $h5-font-style;
+    letter-spacing: $h5-letter-spacing;
+    line-height: $h5-line-height;
+    text-transform: $h5-text-transform;
+}
+@mixin header-h6() {
+    font-family: $h6-font-family;
+    font-size: $h6-font-size;
+    font-weight: $h6-font-weight;
+    font-style: $h6-font-style;
+    letter-spacing: $h6-letter-spacing;
+    line-height: $h6-line-height;
+    text-transform: $h6-text-transform;
+}
+
+@mixin decor-header() {
+    position: relative;
+    z-index: 0;
+    backface-visibility: hidden;
+    margin: 0;
+
+    &:after {
+        content: '';
+        display: block;
+        height: 2px;
+        background-color: $decor-header-underline-color;
+        position: absolute;
+        bottom: 0;
+        z-index: -1;
+
+        @include direction {
+            #{$inset-inline-start}: 0;
+        }
+    }
+}
+@mixin decor-header-h1() {
+    @include header-h1();
+
+    padding-bottom: 5px;
+
+    &:after {
+        width: 60px;
+    }
+}
+@mixin decor-header-h2() {
+    @include header-h2();
+
+    padding-bottom: 5px;
+
+    &:after {
+        width: 50px;
+    }
+}
+@mixin decor-header-h3() {
+    @include header-h3();
+
+    padding-bottom: 5px;
+
+    &:after {
+        width: 40px;
+    }
+}
+
+@mixin decor-header-h4() {
+    @include header-h4();
+
+    padding-bottom: 5px;
+
+    &:after {
+        width: 35px;
+    }
+}
+@mixin decor-header-align-center() {
+    text-align: center;
+
+    &:after {
+        @include direction {
+            #{$inset-inline-start}: 50%;
+            transform: translateX(#{-50% * $transform-direction}); // SKIP-RTL
+        }
+    }
+}
+
+
+
+@mixin button($bg-color, $font-color, $hover-bg-color, $hover-font-color, $active-bg-color, $active-font-color) {
+    // default
+    background-color: $bg-color;
+    color: $font-color;
+
+    // hover
+    &:hover {
+        background-color: $hover-bg-color;
+        color: $hover-font-color;
+    }
+
+    // focus
+    &.focus,
+    &:focus {
+        background-color: $hover-bg-color;
+        color: $hover-font-color;
+    }
+
+    // active
+    &:not(:disabled):not(.disabled).active,
+    &:not(:disabled):not(.disabled):active {
+        background-color: $active-bg-color;
+        color: $active-font-color;
+    }
+
+    // disabled
+    &.disabled,
+    &:disabled {
+        background-color: $bg-color;
+        color: $font-color;
+        opacity: .65;
+    }
+
+    &.btn-loading:not(:disabled):not(.disabled),
+    &.btn-loading:not(:disabled):not(.disabled):active,
+    &.btn-loading:not(:disabled):not(.disabled).active  {
+        cursor: default;
+        border-color: $bg-color;
+        background: $bg-color;
+    }
+}

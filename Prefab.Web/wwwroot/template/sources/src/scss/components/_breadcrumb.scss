@@ -1,0 +1,55 @@
+/*
+ * breadcrumb
+ */
+
+@import '../variables';
+@import '../mixins/direction';
+
+
+.breadcrumb {
+    background-color: transparent;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 0;
+    padding: 14px 0;
+
+    a {
+        color: $breadcrumb-link-color;
+        transition: color .15s;
+    }
+    a:hover {
+        color: $breadcrumb-link-hover-color;
+    }
+    a, a:hover {
+        text-decoration: none;
+    }
+}
+.breadcrumb-item {
+    &.active {
+
+        color: $breadcrumb-link-active-color;
+    }
+    & + .breadcrumb-item {
+        @include direction {
+            #{$padding-inline-start}: 11px;
+            #{$padding-inline-end}: 0;
+        }
+
+        &::before {
+            color: $breadcrumb-divider-color;
+            opacity: .5;
+
+            @include direction {
+                #{$padding-inline-start}: 0;
+                #{$padding-inline-end}: 11px;
+            }
+        }
+    }
+}
+
+
+@media (max-width: 991px) {
+    .breadcrumb {
+        justify-content: center;
+    }
+}

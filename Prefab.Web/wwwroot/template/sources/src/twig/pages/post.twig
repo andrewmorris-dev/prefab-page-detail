@@ -1,0 +1,161 @@
+{% extends '/layouts/basic.twig' %}
+
+{% block page_header %}
+    {% include '/partials/page-header.twig' with {
+        'title': 'Article Page'
+    } %}
+{% endblock %}
+
+{% block page_body %}
+
+    <div class="container container--max--xl">
+        <div class="row g-custom-30">
+            <div class="col-12 col-lg-9">
+                <div class="block">
+                    <article class="card post">
+                        <header class="post__header">
+                            <div class="post__category"><a href="">Latest News</a></div>
+                            <h2 class="post__title">New Collection Of Office Furniture Anero Manero Will Go On Sale May 27</h2>
+
+                            <div class="post__meta">
+                            <span class="post__meta-item">
+                                By&nbsp;<a href="" class="post__meta-author">Jessica Moore</a>
+                            </span>
+                                <span class="post__meta-item">
+                                <i class="far fa-clock"></i>&nbsp;November 30, 2018
+                            </span>
+                                <span class="post__meta-item">
+                                <i class="far fa-comments"></i>&nbsp;4&nbsp;Comments
+                            </span>
+                            </div>
+                        </header>
+                        <div class="post__featured">
+                            <img srcset="images/article/article1.jpg 1x, images/article/article1@2x.jpg 2x" src="images/article/article1.jpg" alt="">
+                        </div>
+                        <div class="post__content">
+                            <div class="typography">
+                                <p>
+                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur suscipit suscipit mi, non tempor
+                                    nulla finibus eget. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse dictum libero
+                                    eget metus suscipit placerat. Duis consequat tellus laoreet tellus pharetra, eu tempor mi ornare.
+                                    Nulla at nibh urna. Morbi vulputate enim id sapien placerat consequat a ut nunc.
+                                </p>
+                                <h2>Office Furniture</h2>
+                                <p>
+                                    Interdum et malesuada fames ac ante ipsum primis in faucibus. Vestibulum mollis, velit quis efficitur
+                                    lobortis, leo velit pharetra neque, non pharetra lacus ipsum in odio. Ut placerat ante ut diam congue,
+                                    <a href="">et hendrerit felis pulvinar</a>. Aenean sem lorem, volutpat ut ipsum quis, viverra posuere purus.
+                                    Curabitur laoreet, mauris vel tincidunt varius, nibh ipsum molestie enim, quis elementum purus
+                                    nulla nec justo. Quisque leo neque, lobortis in mauris at, imperdiet maximus quam. Morbi a massa vitae
+                                    nunc convallis lacinia et ut sapien. Nunc feugiat sollicitudin diam in tempus. Ut tincidunt justo at
+                                    sagittis tristique. Sed eu ex a mi hendrerit lobortis nec ac massa.
+                                </p>
+                                <figure>
+                                    <a href="">
+                                        <img srcset="images/article/article2.jpg 1x, images/article/article2@2x.jpg 2x" src="images/article/article2.jpg" alt="">
+                                    </a>
+                                    <figcaption>Lorem ipsum dolor sit amet, consectetur adipisicing elit</figcaption>
+                                </figure>
+                                <p>
+                                    Nullam magna ligula, maximus sed tristique ac, fermentum et diam. Donec sagittis, tellus ut vehicula
+                                    mollis, justo metus convallis dolor, vel pretium eros dui ut velit. Etiam pharetra felis eu orci
+                                    suscipit, ac auctor eros suscipit. Vivamus ipsum est, consectetur non porta id, tincidunt a lorem.
+                                    Cras a arcu sodales tortor viverra accumsan. Curabitur non sapien nisi. Mauris pellentesque dictum
+                                    viverra.
+                                </p>
+                            </div>
+                        </div>
+
+                        <footer class="post__footer">
+                            <div class="post__footer-content">
+                                <div class="post__tags-share">
+                                    <div class="post__tags">
+                                        Tags: <a href="">New Collection</a>, <a href="">Furniture</a>, <a href="">Office</a>
+                                    </div>
+
+                                    <div class="post__share-links share-links">
+                                        <ul class="share-links__list">
+                                            <li class="share-links__item share-links__item--type--like"><a href="">Like</a></li>
+                                            <li class="share-links__item share-links__item--type--tweet"><a href="">Tweet</a></li>
+                                            <li class="share-links__item share-links__item--type--pin"><a href="">Pin It</a></li>
+                                            <li class="share-links__item share-links__item--type--counter"><a href="">4K</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="post__author">
+                                    <div class="post__author-avatar">
+                                        <img srcset="images/avatars/avatar1.jpg 1x, images/avatars/avatar1@2x.jpg 2x" src="images/avatars/avatar1.jpg" alt="">
+                                    </div>
+                                    <div class="post__author-info">
+                                        <div class="post__author-name"><a href="">Jessica Moore</a></div>
+                                        <div class="post__author-description">
+                                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur suscipit suscipit mi, non
+                                            tempor nulla finibus eget. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                                        </div>
+                                        <ul class="post__author-socials">
+                                            <li><a href="{{ theme.author.profile_url }}" target="_blank"><i class="fab fa-facebook-f"></i></a></li>
+                                            <li><a href="{{ theme.author.profile_url }}" target="_blank"><i class="fab fa-twitter"></i></a></li>
+                                            <li><a href="{{ theme.author.profile_url }}" target="_blank"><i class="fab fa-youtube"></i></a></li>
+                                            <li><a href="{{ theme.author.profile_url }}" target="_blank"><i class="fab fa-instagram"></i></a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </footer>
+                    </article>
+
+                    <section class="card">
+                        <div class="card__header"><h3 class="decor-header">Related Posts</h3></div>
+                        <div class="card__content mb-2">
+                            <div class="posts-list posts-list--related-posts">
+                                {% for post in posts[:3] %}
+                                    <div class="posts-list__item">
+                                        {% include '/partials/post-card.twig' with {'post_card_layout': 'compact'} %}
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </section>
+
+                    {% include '/partials/post-comments.twig' %}
+
+                    <section class="card">
+                        <div class="card__header"><h3 class="decor-header">Write A Comment</h3></div>
+                        <div class="card__content">
+                            <form>
+                                <div class="mb-3 row g-3">
+                                    <div class="col-md-4">
+                                        <label for="comment-first-name" class="form-label">First Name</label>
+                                        <input type="text" class="form-control" id="comment-first-name" placeholder="First Name">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="comment-last-name" class="form-label">Last Name</label>
+                                        <input type="text" class="form-control" id="comment-last-name" placeholder="Last Name">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="comment-email" class="form-label">Email Address</label>
+                                        <input type="email" class="form-control" id="comment-email" placeholder="Email Address">
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="comment-content" class="form-label">Comment</label>
+                                    <textarea class="form-control" id="comment-content" rows="6"></textarea>
+                                </div>
+                                <div class="mt-4">
+                                    <button type="submit" class="btn btn-primary btn-lg">Post Your Comment</button>
+                                </div>
+                            </form>
+                        </div>
+                    </section>
+                </div>
+            </div>
+            <div class="col-12 col-lg-3">
+                <div class="block">
+                    {% include '/partials/blog-sidebar.twig' %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}

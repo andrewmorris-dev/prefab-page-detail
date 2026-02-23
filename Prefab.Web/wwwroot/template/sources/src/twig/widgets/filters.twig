@@ -1,0 +1,40 @@
+<!-- widget-filters -->
+<div class="widget widget-filters widget--card">
+    <div class="widget__title"><h4 class="decor-header">Filters</h4></div>
+    <div class="widget__body">
+        <div class="widget-filters__content">
+            {% for filter in filters %}
+                <div class="widget-filters__filter">
+                    <div class="widget-filters__filter-name">{{ filter.name }}</div>
+                    <div class="widget-filters__filter-body">
+                        <div class="widget-filters__filter-content">
+                            {% if filter.type == 'price' %}
+                                <div class="filter-price" data-min="{{ filter.min }}" data-max="{{ filter.max }}" data-from="{{ filter.from }}" data-to="{{ filter.to }}">
+                                    <div class="filter-price__slider"></div>
+                                    <div class="filter-price__title">Price: $<span class="filter-price__min-value"></span> – $<span class="filter-price__max-value"></span></div>
+                                </div>
+                            {% elseif filter.type == 'checkbox' %}
+                                <ul class="filter-list">
+                                    {% for option in filter.options %}
+                                        <li class="filter-list__item">
+                                            <label class="filter-list__row">
+                                                <input class="filter-list__checkbox" type="checkbox" {% if option.checked %} checked {% endif %}>
+                                                <span class="filter-list__name" class="">
+                                                    {{ option.name }}{% if option.counter %} <span class="filter-list__counter">({{ option.counter }})</span>{% endif %}
+                                                </span>
+                                            </label>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        <div class="widget-filters__actions">
+            <button type="submit" class="btn btn-primary btn">Filter</button>
+        </div>
+    </div>
+</div>
+<!-- widget-filters / end -->

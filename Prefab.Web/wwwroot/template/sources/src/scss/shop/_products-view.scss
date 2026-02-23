@@ -1,0 +1,17 @@
+/*
+ * products-view
+ */
+
+.products-view {}
+.products-view__options {
+    margin-bottom: 14px;
+}
+.products-view__pagination {
+    margin-top: 40px;
+}
+
+@media (max-width: 991px) {
+    .products-view__pagination {
+        margin-top: 25px;
+    }
+}

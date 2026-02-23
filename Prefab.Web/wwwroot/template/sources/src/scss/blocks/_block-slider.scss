@@ -1,0 +1,20 @@
+/*
+ * block-slider
+ */
+
+.block-slider--featured {
+    padding-top: 25px;
+
+    @media (min-width: 1200px) {
+        height: 647px;
+    }
+    @media (min-width: 992px) and (max-width: 1199px) {
+        height: 553px;
+    }
+    @media (min-width: 768px) and (max-width: 991px) {
+        height: 428px;
+    }
+    @media (min-width: 576px) and (max-width: 767px) {
+        height: 487px;
+    }
+}

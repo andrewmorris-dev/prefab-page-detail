@@ -1,0 +1,14 @@
+.category-card__image-placeholder {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	aspect-ratio: 1 / 1;
+	background-color: #f5f5f5;
+	color: #6c757d;
+	font-size: 0.85rem;
+	text-transform: uppercase;
+	padding: 12px;
+	box-sizing: border-box;
+	text-align: center;
+}

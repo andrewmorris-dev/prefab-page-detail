@@ -1,0 +1,14 @@
+[
+  {"name": "Chandeliers", "counter": 15, "image": "images/categories/category1"},
+  {"name": "Wooden Chairs", "counter": 112, "image": "images/categories/category2"},
+  {"name": "Fabric Sofas", "counter": 34, "image": "images/categories/category3"},
+  {"name": "Bookshelves", "counter": 27, "image": "images/categories/category4"},
+  {"name": "Stools", "counter": 52, "image": "images/categories/category5"},
+  {"name": "Beds", "counter": 43, "image": "images/categories/category6"},
+  {"name": "Decor", "counter": 196, "image": "images/categories/category7"},
+  {"name": "Armchairs", "counter": 89, "image": "images/categories/category8"},
+  {"name": "Shoe Cabinets", "counter": 47, "image": "images/categories/category9"},
+  {"name": "Lamps", "counter": 78, "image": "images/categories/category10"},
+  {"name": "Cabinets", "counter": 53, "image": "images/categories/category11"},
+  {"name": "Office Chairs", "counter": 28, "image": "images/categories/category12"}
+]

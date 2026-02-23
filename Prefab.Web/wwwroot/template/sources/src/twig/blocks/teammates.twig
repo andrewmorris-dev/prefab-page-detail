@@ -1,0 +1,38 @@
+<!-- block-teammates -->
+<div class="block block-teammates">
+    <div class="container container--max--xl">
+        <div class="block__title"><h2 class="decor-header decor-header--align--center">Our Team</h2></div>
+
+        <div class="block-teammates__list">
+            {% for teammate in teammates %}
+                <div class="block-teammates__item card">
+                    <a href="">
+                        <img class="block-teammates__image" srcset="{{ teammate.photo }}.jpg 1x, {{ teammate.photo }}@2x.jpg 2x" src="{{ teammate.photo }}.jpg" alt="">
+                    </a>
+                    <div class="block-teammates__info">
+                        <div class="block-teammates__name">{{ teammate.name }}</div>
+                        <div class="block-teammates__position">{{ teammate.position }}</div>
+                        <ul class="block-teammates__social">
+                            <li><a href="{{ theme.author.profile_url }}" class="block-teammates__social-link" target="_blank"><i class="fab fa-facebook-f"></i></a></li>
+                            <li><a href="{{ theme.author.profile_url }}" class="block-teammates__social-link" target="_blank"><i class="fab fa-twitter"></i></a></li>
+                            <li><a href="{{ theme.author.profile_url }}" class="block-teammates__social-link" target="_blank"><i class="fab fa-instagram"></i></a></li>
+                        </ul>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="typography text-center mt-5">
+            <h4 class="mb-3">Interested in Working Together?</h4>
+            <p>
+                Lorem ipsum dolor sit amet conse ctetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et
+                dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex
+                ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.
+            </p>
+            <p>
+                <a href="" class="btn btn-primary">Contact Us</a>
+            </p>
+        </div>
+    </div>
+</div>
+<!-- block-teammates / end -->

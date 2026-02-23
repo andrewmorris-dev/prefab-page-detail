@@ -1,0 +1,21 @@
+<!-- block-shop-categories -->
+<div class="block block-shop-categories">
+    <div class="container container--max--xl">
+        <div class="block__title"><h2 class="decor-header decor-header--align--center">Popular Categories</h2></div>
+
+        <div class="categories-list">
+            {% for category in popular_categories %}
+                <div class="card category-card">
+                    <a href="">
+                        <div class="category-card__image">
+                            <img srcset="{{ category.image }}.jpg 1x, {{ category.image }}@2x.jpg 2x" src="{{ category.image }}.jpg" alt="">
+                        </div>
+                        <div class="category-card__name">{{ category.name }}</div>
+                        <div class="category-card__products">{{ category.counter }} Products</div>
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+<!-- block-shop-categories / end -->

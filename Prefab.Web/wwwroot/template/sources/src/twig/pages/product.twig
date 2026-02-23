@@ -1,0 +1,285 @@
+{% extends '/layouts/basic.twig' %}
+
+{% block page_header %}
+    {% include '/partials/page-header.twig' with {
+        'title': 'Product Details'
+    } %}
+{% endblock %}
+
+{% block page_body %}
+    {% set product = products|first %}
+
+    <!-- block -->
+    <div class="block">
+        <div class="product container container--max--xl">
+            <div class="card product__info">
+                <div class="product__gallery">
+                    <div class="product-gallery">
+                        <div class="product-gallery__featured">
+                            <div class="owl-carousel" id="product-image">
+                                {% for image in product.images %}
+                                    <a href="{{ image }}-big@2x.jpg" data-width="1000" data-height="1000" target="_blank">
+                                        <img srcset="{{ image }}-big.jpg 1x, {{ image }}-big@2x.jpg 2x" src="{{ image }}-big.jpg" alt="">
+                                    </a>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="product-gallery__carousel">
+                            <div class="owl-carousel" id="product-carousel">
+                                {% for image in product.images %}
+                                    <a href="" class="product-gallery__carousel-item">
+                                        <img class="product-gallery__carousel-image" srcset="{{ image }}-big.jpg 1x, {{ image }}-big@2x.jpg 2x" src="{{ image }}-big.jpg" alt="">
+                                    </a>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="product__details">
+                    <div class="product__categories-sku">
+                        <div class="product__categories">
+                            <a href="">Bedroom</a>,
+                            <a href="">Chandeliers</a>
+                        </div>
+                        <div class="product__sku">SKU: 83690/32</div>
+                    </div>
+
+                    <div class="product__name"><h2 class="decor-header">Chandelier Lamp</h2></div>
+
+                    <div class="product__rating">
+                        <div class="product__rating-stars">{% include '/partials/rating.twig' with {'rating': 4} %}</div>
+                        <div class="product__rating-links">
+                            <a href="#">Reviews (5)</a>&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;<a href="#">Write A Review</a>
+                        </div>
+                    </div>
+
+                    <div class="product__description">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur ornare, mi in ornare elementum, libero nibh
+                        lacinia urna, quis convallis lorem erat at purus. Maecenas eu varius nisi.
+                    </div>
+
+                    <div class="product__price">
+                        <span class="product__price-new">$2,750.00</span>
+                        <span class="product__price-old">$3,750.00</span>
+                    </div>
+
+
+                    <form class="product__options">
+                        <div class="mb-3 product__option">
+                            <label class="form-label product__option-label">Color</label>
+                            <div class="radio-color">
+                                <div class="radio-color__list">
+                                    <label class="radio-color__item radio-color__item--white" style="color: #fff;">
+                                        <input type="radio" name="color">
+                                        <span></span>
+                                    </label>
+                                    <label class="radio-color__item" style="color: #ffd599;">
+                                        <input type="radio" name="color">
+                                        <span></span>
+                                    </label>
+                                    <label class="radio-color__item" style="color: #ff6b6b;">
+                                        <input type="radio" name="color">
+                                        <span></span>
+                                    </label>
+                                    <label class="radio-color__item radio-color__item--disabled" style="color: #5398ff;">
+                                        <input type="radio" name="color" disabled>
+                                        <span></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label product__option-label">Material</label>
+                            <div class="radio-select">
+                                <div class="radio-select__list">
+                                    <label>
+                                        <input type="radio" name="material">
+                                        <span>Metal</span>
+                                    </label>
+                                    <label>
+                                        <input type="radio" name="material">
+                                        <span>Wood</span>
+                                    </label>
+                                    <label>
+                                        <input type="radio" name="material" disabled>
+                                        <span>Plastic</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label product__option-label">Quantity</label>
+                            <div class="product__actions">
+                                <div class="product__actions-item">
+                                    <div class="form-control-number product__quantity">
+                                        <input class="form-control form-control-lg form-control-number__input" type="number" min="1" value="1">
+                                        <div class="form-control-number__add"></div>
+                                        <div class="form-control-number__sub"></div>
+                                    </div>
+                                </div>
+                                <div class="product__actions-item">
+                                    <button class="btn btn-primary btn-lg">Add to cart</button>
+                                </div>
+                                <div class="product__actions-item">
+                                    <button type="button" class="btn btn-secondary btn-svg-icon btn-lg product__wishlist">
+                                        <svg class="product-card__action-icon" width="16px" height="16px">
+                                            <use xlink:href="images/sprite.svg#wishlist-16"></use>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <div class="product__actions-item">
+                                    <button type="button" class="btn btn-secondary btn-svg-icon btn-lg product__compare">
+                                        <svg class="product-card__action-icon" width="16px" height="16px">
+                                            <use xlink:href="images/sprite.svg#compare-16"></use>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+
+                    <div class="product__tags">
+                        Tags: <a href="">Bedroom</a>, <a href="">Chandelier</a>, <a href="">Lamp</a>
+                    </div>
+
+                    <div class="product__share-links share-links">
+                        <ul class="share-links__list">
+                            <li class="share-links__item share-links__item--type--like"><a href="">Like</a></li>
+                            <li class="share-links__item share-links__item--type--tweet"><a href="">Tweet</a></li>
+                            <li class="share-links__item share-links__item--type--pin"><a href="">Pin It</a></li>
+                            <li class="share-links__item share-links__item--type--counter"><a href="">4K</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card product__tabs tabs tabs--product">
+                <div class="tabs__list">
+                    <a href="#tab-description" class="tabs__tab tabs__tab--active">Description</a>
+                    <a href="#tab-specification" class="tabs__tab">Specification</a>
+                    <a href="#tab-reviews" class="tabs__tab">Reviews</a>
+                </div>
+                <div class="tabs__tab-content tabs__tab-content--active" id="tab-description">
+                    <div class="product__tab-description">
+                        <div class="typography">
+                            <h2>Product Full Description</h2>
+                            <p>
+                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas fermentum, diam non iaculis finibus,
+                                ipsum arcu sollicitudin dolor, ut cursus sapien sem sed purus. Donec vitae fringilla tortor, sed
+                                fermentum nunc. Suspendisse sodales turpis dolor, at rutrum dolor tristique id. Quisque pellentesque
+                                ullamcorper felis, eget gravida mi elementum a. Maecenas consectetur volutpat ante, sit amet molestie
+                                urna luctus in. Nulla eget dolor semper urna malesuada dictum. Duis eleifend pellentesque dui et
+                                finibus. Pellentesque dapibus dignissim augue. Etiam odio est, sodales ac aliquam id, iaculis eget
+                                lacus. Aenean porta, ante vitae suscipit pulvinar, purus dui interdum tellus, sed dapibus mi mauris
+                                vitae tellus.
+                            </p>
+                            <h3>Etiam lacus lacus mollis in mattis</h3>
+                            <p>
+                                Praesent mattis eget augue ac elementum. Maecenas vel ante ut enim mollis accumsan. Vestibulum vel
+                                eros at mi suscipit feugiat. Sed tortor purus, vulputate et eros a, rhoncus laoreet orci. Proin sapien
+                                neque, commodo at porta in, vehicula eu elit. Vestibulum ante ipsum primis in faucibus orci luctus et
+                                ultrices posuere cubilia Curae; Curabitur porta vulputate augue, at sollicitudin nisl molestie eget.
+                            </p>
+                            <p>
+                                Nunc sollicitudin, nunc id accumsan semper, libero nunc aliquet nulla, nec pretium ipsum risus ac
+                                neque. Morbi eu facilisis purus. Quisque mi tortor, cursus in nulla ut, laoreet commodo quam.
+                                Pellentesque et ornare sapien. In ac est tempus urna tincidunt finibus. Integer erat ipsum, tristique
+                                ac lobortis sit amet, dapibus sit amet purus. Nam sed lorem nisi. Vestibulum ultrices tincidunt turpis,
+                                sit amet fringilla odio scelerisque non.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="tabs__tab-content" id="tab-specification">
+                    <div class="product__tab-specification">
+                        <div class="spec">
+                            <h2 class="spec__header decor-header">Specification</h2>
+                            {% for section, features in specification %}
+                                <div class="spec__section">
+                                    <h4 class="spec__section-title">{{ section }}</h4>
+                                    {% for name, value in features %}
+                                        <div class="spec__row">
+                                            <div class="spec__name">{{ name }}</div><div class="spec__value">{{ value }}</div>
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            {% endfor %}
+                            <div class="spec__disclaimer">
+                                Information on technical characteristics, the delivery set, the country of manufacture and the appearance
+                                of the goods is for reference only and is based on the latest information available at the time of publication.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tabs__tab-content" id="tab-reviews">
+                    <div class="product__tab-reviews">
+                        <div class="reviews-view">
+                            <div class="reviews-view__list">
+                                <h2 class="reviews-view__header decor-header">Customer Reviews</h2>
+
+                                <div class="reviews-list">
+                                    <ol class="reviews-list__content">
+                                        {% for review in reviews %}
+                                            <li class="reviews-list__item">
+                                                <div class="review">
+                                                    <div class="review__avatar"><img srcset="{{ review.avatar }}.jpg 1x, {{ review.avatar }}@2x.jpg 2x" src="{{ review.avatar }}.jpg" alt=""></div>
+                                                    <div class="review__content">
+                                                        <div class="review__author">{{ review.author }}</div>
+                                                        <div class="review__rating">{% include '/partials/rating.twig' with {'rating': review.rating} %}</div>
+                                                        <div class="review__text">{{ review.text }}</div>
+                                                        <div class="review__date">{{ review.date }}</div>
+                                                    </div>
+                                                </div>
+                                            </li>
+                                        {% endfor %}
+                                    </ol>
+                                    <div class="reviews-list__pagination">
+                                        {% include '/partials/pagination.twig' %}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <form class="reviews-view__form">
+                                <h2 class="reviews-view__header decor-header">Write A Review</h2>
+                                <div class="row g-custom-30">
+                                    <div class="col-12 col-lg-9 col-xl-8">
+                                        <div class="mb-3 row g-3">
+                                            <div class="col-md-4">
+                                                <label for="review-stars" class="form-label">Review Stars</label>
+                                                <select id="review-stars" class="form-select">
+                                                    <option>5 Stars Rating</option>
+                                                    <option>4 Stars Rating</option>
+                                                    <option>3 Stars Rating</option>
+                                                    <option>2 Stars Rating</option>
+                                                    <option>1 Stars Rating</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label for="review-author" class="form-label">Your Name</label>
+                                                <input type="text" class="form-control" id="review-author" placeholder="Your Name">
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label for="review-email" class="form-label">Email Address</label>
+                                                <input type="text" class="form-control" id="review-email" placeholder="Email Address">
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="review-text" class="form-label">Your Review</label>
+                                            <textarea class="form-control" id="review-text" rows="6"></textarea>
+                                        </div>
+                                        <div class="mt-4">
+                                            <button type="submit" class="btn btn-primary btn-lg">Post Your Review</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- block / end -->
+
+    {% include '/blocks/products-carousel.twig' with {'title': 'Related Products'} %}
+{% endblock %}

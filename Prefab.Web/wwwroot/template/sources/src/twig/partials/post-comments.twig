@@ -1,0 +1,41 @@
+{% macro comments(items, level) %}
+    {% import _self as macros %}
+    {% set level = level|default(1) %}
+
+    <ol class="comments-list__items {% if level > 1 %} comments-list__items--sub {% endif %}">
+        {% for item in items %}
+            <li class="comments-list__item">
+                <div class="comments-list__comment comment">
+                    <div class="comment__avatar">
+                        <img srcset="{{ item.avatar }}.jpg 1x, {{ item.avatar }}@2x.jpg 2x" src="{{ item.avatar }}.jpg" alt="">
+                    </div>
+                    <div class="comment__content">
+                        <div class="comment__meta">
+                            <div class="comment__reply"><a href="" class="btn btn-secondary btn-xs">Reply</a></div>
+                            <div class="comment__author"><a href="">{{ item.author }}</a></div>
+                            <div class="comment__date">{{ item.date }}</div>
+                        </div>
+                        <div class="comment__text">{{ item.text }}</div>
+                    </div>
+                </div>
+
+                {% if item.children %}
+                    {{ macros.comments(item.children, level + 1) }}
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ol>
+{% endmacro %}
+
+{% import _self as macros %}
+
+
+<section class="card">
+    <div class="card__header"><h3 class="decor-header">Comments ({{ post_comments.count }})</h3></div>
+    <div class="card__content">
+        <div class="comments-list">
+            {{ macros.comments(post_comments.items) }}
+            <div class="comments-list__pagination">{% include '/partials/pagination.twig' %}</div>
+        </div>
+    </div>
+</section>

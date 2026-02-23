@@ -1,0 +1,53 @@
+{% set shop_layout = shop_layout|default('grid') %}
+{# shop_layout - one of [full-grid-5, full-grid-4, grid-3, list] #}
+{% set products_count = products_count|default(products.length) %}
+<div class="products-view">
+    <div class="products-view__options view-options">
+        <div class="view-options__layout">
+            <a href="shop-grid.html" class="view-options__layout-button {% if shop_layout != 'list' %} view-options__layout-button--active {% endif %}">
+                <svg width="14px" height="14px"><use xlink:href="images/sprite.svg#grid-14"></use></svg>
+            </a>
+            <a href="shop-list.html" class="view-options__layout-button {% if shop_layout == 'list' %} view-options__layout-button--active {% endif %}">
+                <svg width="14px" height="14px"><use xlink:href="images/sprite.svg#list-14"></use></svg>
+            </a>
+        </div>
+
+        <div class="view-options__legend">Showing 6 of 98 products</div>
+
+        <div class="view-options__divider"></div>
+
+        <div class="view-options__control">
+            <label class="view-options__control-label" for="view-options-sort">Sort By:</label>
+            <div class="view-options__control-content">
+                <select class="form-select form-select-sm" name="" id="view-options-sort">
+                    <option value="">Default</option>
+                    <option value="">Name (A-Z)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="view-options__control">
+            <label class="view-options__control-label" for="view-options-show">Show:</label>
+            <div class="view-options__control-content">
+                <select class="form-select form-select-sm" name="" id="view-options-show">
+                    <option value="">16</option>
+                    <option value="">32</option>
+                    <option value="">48</option>
+                    <option value="">64</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="products-view__list products-list products-list--layout--{{ shop_layout }}">
+        {% for product in products|slice(0, products_count) %}
+            <div class="products-list__item">
+                {% include '/partials/product-card.twig' with {'product': product, 'product_card_layout': shop_layout == 'list' ? 'list' : 'grid'} %}
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="products-view__pagination">
+        {% include '/partials/pagination.twig' %}
+    </div>
+</div>

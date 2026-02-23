@@ -1,0 +1,50 @@
+[
+  {"name": "Living Room", "counter": 57, "children":  [
+    {"name": "Sofas", "counter": 23},
+    {"name": "Sectional Sofas", "counter": 15},
+    {"name": "Coffee Tables", "counter": 3},
+    {"name": "TV Stands", "counter": 10},
+    {"name": "Living Room Sets", "counter": 6}
+  ]},
+  {"name": "Bedroom", "counter": 62, "children":  [
+    {"name": "Beds", "counter": 12},
+    {"name": "Headboards", "counter": 10},
+    {"name": "Nightstands", "counter": 15},
+    {"name": "Dressers", "counter": 8},
+    {"name": "Mirrored Dressers", "counter": 0},
+    {"name": "Chest of Drawers", "counter": 17}
+  ]},
+  {"name": "Accent Furniture", "counter": 7, "children":  [
+    {"name": "Accent Chairs", "counter": 2},
+    {"name": "Accent Tables", "counter": 0},
+    {"name": "End and Side Tables", "counter": 0},
+    {"name": "Console Tables", "counter": 0},
+    {"name": "Accent Cabinets", "counter": 5},
+    {"name": "Benches", "counter": 0},
+    {"name": "Bar Cart", "counter": 0}
+  ]},
+  {"name": "Home Office", "counter": 1, "children": [
+    {"name": "Desks", "counter": 0},
+    {"name": "Office Chairs", "counter": 1},
+    {"name": "Bookcases", "counter": 0},
+    {"name": "Office Storage", "counter": 0}
+  ]},
+  {"name": "Kitchen & Dining", "counter": 97, "children": [
+    {"name": "Tables", "counter": 32},
+    {"name": "Chairs", "counter": 12},
+    {"name": "Bar Stools", "counter": 3},
+    {"name": "Benches", "counter": 8},
+    {"name": "Storage", "counter": 27},
+    {"name": "Bar Furniture", "counter": 5},
+    {"name": "Sets", "counter": 10}
+  ]},
+  {"name": "Bathroom", "counter": 25, "children": [
+    {"name": "Vanities", "counter": 4},
+    {"name": "Storage", "counter": 6},
+    {"name": "Mirrors", "counter": 8},
+    {"name": "Vanity Lighting", "counter": 7}
+  ]},
+  {"name": "Mattresses", "counter": 8},
+  {"name": "Children's Furniture", "counter": 12},
+  {"name": "Home Decor", "counter": 45}
+]

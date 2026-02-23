@@ -1,0 +1,9 @@
+{% extends '/layouts/basic.twig' %}
+
+{% block page_body %}
+    {% include '/blocks/slider.twig' %}
+    {% include '/blocks/products-carousel.twig' with {'title': 'Featured Products'} %}
+    {% include '/blocks/collections.twig' %}
+    {% include '/blocks/shop-categories.twig' %}
+    {% include '/blocks/posts-carousel.twig' %}
+{% endblock %}

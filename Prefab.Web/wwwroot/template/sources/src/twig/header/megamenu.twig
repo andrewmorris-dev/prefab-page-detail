@@ -1,0 +1,31 @@
+<!-- megamenu -->
+<div class="megamenu">
+    <div class="row g-custom-30">
+        {% for menu in megamenu %}
+            <div class="col-2">
+                <ul class="megamenu__links megamenu__links--root">
+                    {% for menu_item in menu %}
+                        <li>
+                            <a href="{{ menu_item.url }}">{{ menu_item.title }}</a>
+                            {% if menu_item.menu %}
+                                <ul class="megamenu__links megamenu__links--sub">
+                                    {% for submenu_item in menu_item.menu  %}
+                                        <li><a href="{{ submenu_item.url }}">{{ submenu_item.title }}</a></li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endfor %}
+        <div class="col-4">
+            <a href="" class="megamenu__banner">
+                <img srcset="images/banners/megamenu-banner.jpg 1x,
+                             images/banners/megamenu-banner@2x.jpg 2x"
+                     src="images/banners/megamenu-banner.jpg" alt="">
+            </a>
+        </div>
+    </div>
+</div>
+<!-- megamenu / end -->

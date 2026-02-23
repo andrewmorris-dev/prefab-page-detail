@@ -1,0 +1,60 @@
+<Card Variant="CardVariant.Category"
+      CssClass="@CssClass"
+      LinkHref="@LinkHref"
+      LinkTarget="@LinkTarget"
+      LinkRel="@LinkRel"
+      ImagePlaceholderText="@ImagePlaceholderText"
+      OnLinkClick="HandleLinkClickAsync">
+	<Image>
+		@if (!string.IsNullOrWhiteSpace(Category.ImageUrl))
+		{
+			<img src="@Category.ImageUrl"
+			     alt="@Category.Title"
+			     loading="lazy" />
+		}
+		else
+		{
+			<div class="category-card__image-placeholder">
+				@ImagePlaceholderText
+			</div>
+		}
+	</Image>
+
+	<Heading>
+		@Category.Title
+	</Heading>
+
+	<Description>
+		@if (HasSecondaryText)
+		{
+			@Category.SecondaryText
+		}
+	</Description>
+</Card>
+
+@code {
+	[Parameter, EditorRequired]
+	public CategoryCardModel Category { get; set; } = default!;
+
+	[Parameter]
+	public string CssClass { get; set; } = string.Empty;
+
+	[Parameter]
+	public string ImagePlaceholderText { get; set; } = "Image coming soon";
+
+	[Parameter]
+	public string? LinkTarget { get; set; }
+
+	[Parameter]
+	public string? LinkRel { get; set; }
+
+	[Parameter]
+	public EventCallback<CategoryCardModel> OnCategorySelected { get; set; }
+
+	private string? LinkHref => string.IsNullOrWhiteSpace(Category.Url) ? null : Category.Url;
+
+	private bool HasSecondaryText => !string.IsNullOrWhiteSpace(Category.SecondaryText);
+
+	private Task HandleLinkClickAsync(MouseEventArgs args) =>
+		OnCategorySelected.HasDelegate ? OnCategorySelected.InvokeAsync(Category) : Task.CompletedTask;
+}

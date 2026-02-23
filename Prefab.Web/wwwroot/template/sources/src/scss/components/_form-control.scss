@@ -1,0 +1,338 @@
+/*
+ * form-control
+ */
+@use 'sass:math';
+@import '../functions';
+@import '../mixins';
+@import '../mixins/direction';
+
+
+/* basic styles */
+.form-control,
+.form-select {
+    & {
+        border-radius: 2px;
+        transition: color .15s linear, background-color .15s linear, border-color .15s linear, box-shadow .15s linear;
+
+        &,
+        &.is-valid,
+        &.is-invalid,
+        .was-validated &:valid,
+        .was-validated &:invalid {
+            background-image: none;
+        }
+    }
+    &:hover:enabled {
+        transition: 0s, 0s, 0s, 0s;
+    }
+    &:focus:enabled {
+        transition: .15s, .15s, .15s, .15s;
+    }
+    &:disabled,
+    &[readonly] {
+        background-color: #f5f5f5;
+    }
+}
+
+$padding-x-sm: math.div(7, 13) * 1em;
+$padding-x-nl: math.div(10, 14) * 1em;
+$padding-x-lg: math.div(14, 15) * 1em;
+
+// sizes
+.form-control,
+textarea.form-control,
+.form-select {
+    & {
+        font-size: 14px;
+        min-height: 36px;
+        line-height: 1.2;
+    }
+
+    &,
+    &.is-valid,
+    &.is-invalid,
+    .was-validated &:valid,
+    .was-validated &:invalid {
+        padding: (math.div(8, 14) * 1em) $padding-x-nl;
+    }
+}
+.form-control-lg,
+textarea.form-control-lg,
+.form-select-lg {
+    & {
+        font-size: 15px;
+        min-height: 42px;
+        line-height: 1.4;
+    }
+
+    &,
+    &.is-valid,
+    &.is-invalid,
+    .was-validated &:valid,
+    .was-validated &:invalid {
+        padding: (math.div(9, 15) * 1em) $padding-x-lg;
+    }
+}
+.form-control-sm,
+textarea.form-control-sm,
+.form-select-sm {
+    & {
+        font-size: 13px;
+        min-height: 28px;
+    }
+
+    &,
+    &.is-valid,
+    &.is-invalid,
+    .was-validated &:valid,
+    .was-validated &:invalid {
+        padding: (math.div(5, 13) * 1em) $padding-x-sm;
+    }
+}
+
+
+
+// select
+@mixin select-arrow($color) {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 10'%3E%3Cpath fill='#{str-replace(#{$color}, '#', '%23')}' d='M4.503,4 L0.497,4 C0.094,4 -0.142,3.492 0.089,3.122 L2.095,0.233 C2.293,-0.084 2.712,-0.084 2.911,0.233 L4.911,3.122 C5.142,3.492 4.906,4 4.503,4 ZM0.497,6 L4.503,6 C4.906,6 5.142,6.504 4.911,6.871 L2.905,9.737 C2.707,10.052 2.288,10.052 2.089,9.737 L0.089,6.871 C-0.142,6.504 0.094,6 0.497,6 Z'/%3E%3C/svg%3E%0A");
+}
+
+.form-select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+
+    &,
+    &.is-valid:not([multiple]):not([size]),
+    &.is-valid:not([multiple])[size="1"],
+    .was-validated &:valid:not([multiple]):not([size]),
+    .was-validated &:valid:not([multiple])[size="1"],
+    &.is-invalid:not([multiple]):not([size]),
+    &.is-invalid:not([multiple])[size="1"],
+    .was-validated &:invalid:not([multiple]):not([size]),
+    .was-validated &:invalid:not([multiple])[size="1"] {
+        @include select-arrow(#4d4d4d);
+
+        background-size: 5px 10px;
+        background-repeat: no-repeat;
+
+        @include direction {
+            #{$padding-inline-end}: (math.div(25, 14) * 1em);
+            #{$padding-inline-start}: $padding-x-nl;
+            background-position: $inline-end 10px center;
+        }
+    }
+}
+.form-select-sm {
+    @include direction {
+        #{$padding-inline-end}: (math.div(19, 13) * 1em);
+        #{$padding-inline-start}: $padding-x-sm;
+        background-position: $inline-end 7px center;
+    }
+}
+.form-select-lg {
+    @include direction {
+        #{$padding-inline-end}: (math.div(33, 15) * 1em);
+        #{$padding-inline-start}: $padding-x-lg;
+        background-position: $inline-end 14px center;
+    }
+}
+.form-select:not(:disabled) {
+    cursor: pointer;
+}
+.form-select:disabled {
+    @include select-arrow(#b3b3b3);
+}
+.form-select::-ms-expand {
+    display: none;
+}
+
+
+
+/* number */
+.form-control-number {
+    display: block;
+    width: 100%;
+    position: relative;
+}
+.form-control-number__input {
+    -moz-appearance: textfield;
+    display: block;
+    width: 100%;
+    min-width: 88px;
+    padding: 0 24px 1px;
+    text-align: center;
+
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+    }
+}
+.form-control-number__sub,
+.form-control-number__add {
+    position: absolute;
+    height: 100%;
+    width: 24px;
+    top: 0;
+    cursor: pointer;
+    user-select: none;
+    opacity: .3;
+    transition: opacity .18s;
+
+    &:before,
+    &:after {
+        display: block;
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%; // SKIP-RTL
+        transform: translateX(-50%) translateY(-50%); // SKIP-RTL
+        background-color: currentColor;
+    }
+
+    &:before {
+        width: 8px;
+        height: 2px;
+    }
+
+    &:hover {
+        opacity: 1;
+    }
+}
+.form-control-number__sub {
+    @include direction {
+        #{$inset-inline-start}: 1px;
+    }
+}
+.form-control-number__add {
+    @include direction {
+        #{$inset-inline-end}: 1px;
+    }
+
+    &:after {
+        width: 2px;
+        height: 8px;
+    }
+}
+
+
+
+// normal style
+.form-control,
+.form-select {
+    & {
+        color: $form-control-color;
+        border: $form-control-border;
+        background-color: $form-control-bg;
+        box-shadow: $form-control-shadow;
+    }
+    &:hover:enabled {
+        color: $form-control-hover-color;
+        border: $form-control-hover-border;
+        background-color: $form-control-hover-bg;
+        box-shadow: $form-control-hover-shadow;
+    }
+    &:focus:enabled {
+        color: $form-control-focus-color;
+        border: $form-control-focus-border;
+        background-color: $form-control-focus-bg;
+        box-shadow: $form-control-focus-shadow;
+    }
+}
+
+
+
+.form-control--body {
+    color: $body-form-control-color;
+    border: $body-form-control-border;
+    background-color: $body-form-control-bg;
+    box-shadow: $body-form-control-shadow;
+}
+.form-control--body:hover:enabled {
+    color: $body-form-control-hover-color;
+    border: $body-form-control-hover-border;
+    background-color: $body-form-control-hover-bg;
+    box-shadow: $body-form-control-hover-shadow;
+}
+.form-control--body:focus:enabled {
+    color: $body-form-control-focus-color;
+    border: $body-form-control-focus-border;
+    background-color: $body-form-control-focus-bg;
+    box-shadow: $body-form-control-focus-shadow;
+}
+
+
+
+.form-control--footer {
+    color: $footer-form-control-color;
+    border: $footer-form-control-border;
+    background-color: $footer-form-control-bg;
+    box-shadow: $footer-form-control-shadow;
+}
+.form-control--footer:hover:enabled {
+    color: $footer-form-control-hover-color;
+    border: $footer-form-control-hover-border;
+    background-color: $footer-form-control-hover-bg;
+    box-shadow: $footer-form-control-hover-shadow;
+}
+.form-control--footer:focus:enabled {
+    color: $footer-form-control-focus-color;
+    border: $footer-form-control-focus-border;
+    background-color: $footer-form-control-focus-bg;
+    box-shadow: $footer-form-control-focus-shadow;
+}
+
+
+
+// valid style
+.form-control,
+.form-select {
+    &.is-valid,
+    .was-validated &:valid {
+        color: $form-control-valid-color;
+        border: $form-control-valid-border;
+        background-color: $form-control-valid-bg;
+        box-shadow: $form-control-valid-shadow;
+    }
+    &.is-valid:hover,
+    .was-validated &:valid:hover {
+        color: $form-control-valid-hover-color;
+        border: $form-control-valid-hover-border;
+        background-color: $form-control-valid-hover-bg;
+        box-shadow: $form-control-valid-hover-shadow;
+    }
+    &.is-valid:focus,
+    .was-validated &:valid:focus {
+        color: $form-control-valid-focus-color;
+        border: $form-control-valid-focus-border;
+        background-color: $form-control-valid-focus-bg;
+        box-shadow: $form-control-valid-focus-shadow;
+    }
+}
+
+
+
+// invalid style
+.form-control,
+.form-select {
+    &.is-invalid,
+    .was-validated &:invalid {
+        color: $form-control-invalid-color;
+        border: $form-control-invalid-border;
+        background-color: $form-control-invalid-bg;
+        box-shadow: $form-control-invalid-shadow;
+    }
+    &.is-invalid:hover,
+    .was-invalidated &:invalid:hover {
+        color: $form-control-invalid-hover-color;
+        border: $form-control-invalid-hover-border;
+        background-color: $form-control-invalid-hover-bg;
+        box-shadow: $form-control-invalid-hover-shadow;
+    }
+    &.is-invalid:focus,
+    .was-invalidated &:invalid:focus {
+        color: $form-control-invalid-focus-color;
+        border: $form-control-invalid-focus-border;
+        background-color: $form-control-invalid-focus-bg;
+        box-shadow: $form-control-invalid-focus-shadow;
+    }
+}

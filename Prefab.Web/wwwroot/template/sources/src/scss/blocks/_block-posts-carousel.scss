@@ -1,0 +1,13 @@
+/*
+ * block-posts-carousel
+ */
+
+.block-posts-carousel {
+    .owl-carousel .owl-stage {
+        padding-top: 7px;
+        padding-bottom: 7px;
+    }
+}
+.block-posts-carousel__slider {
+    margin: -7px;
+}

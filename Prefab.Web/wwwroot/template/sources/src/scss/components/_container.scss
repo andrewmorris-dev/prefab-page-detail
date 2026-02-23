@@ -1,0 +1,16 @@
+/*
+// .container
+*/
+@use 'sass:math';
+
+.container {
+    --bs-gutter-x: #{math.div(15, 16) * 1rem};
+}
+.container--max--xl {
+    @media (min-width: 1200px) {
+        max-width: 1140px;
+    }
+}
+.g-custom-30 {
+    --bs-gutter-x: #{math.div(30, 16) * 1rem};
+}

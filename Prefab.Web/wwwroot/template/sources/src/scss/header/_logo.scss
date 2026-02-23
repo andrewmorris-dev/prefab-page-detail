@@ -1,0 +1,13 @@
+/*
+ * logo
+ */
+
+@import '../variables';
+
+
+.logo {
+    fill: currentColor;
+}
+.logo__accent {
+    fill: $accent-color;
+}

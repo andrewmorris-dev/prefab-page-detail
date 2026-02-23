@@ -1,0 +1,44 @@
+## Build artifacts
+bin/
+obj/
+[Bb]uild/
+[Bb]uilds/
+
+## User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.userprefs
+
+## Visual Studio
+.vs/
+.vscode/
+
+## Logs and locally generated data
+*.log
+*.tlog
+*.svclog
+*.pidb
+*.cache
+*.db
+Server/logs/
+
+## Testing
+TestResults/
+
+## Packages
+packages/
+*.nupkg
+*.snupkg
+
+## Entity Framework secrets
+appsettings.*.local.json
+
+## Node / frontend
+node_modules/
+wwwroot/dist/
+
+## Resharper / Rider
+_ReSharper*/
+*.DotSettings.user

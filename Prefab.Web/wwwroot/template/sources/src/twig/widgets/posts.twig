@@ -1,0 +1,18 @@
+<!-- widget-posts -->
+<div class="widget widget-posts widget--card">
+    <div class="widget__title"><h4 class="decor-header">Popular News</h4></div>
+    <div class="widget__body">
+        <ul class="widget-posts__list">
+            {% for post in posts[:4] %}
+                <li class="widget-posts__item">
+                    <a class="widget-posts__image" href="post.html"><img srcset="{{ post.image }}-thumbnail.jpg 1x, {{ post.image }}-thumbnail@2x.jpg 2x" src="{{ post.image }}-thumbnail.jpg" alt=""></a>
+                    <div class="widget-posts__info">
+                        <div class="widget-posts__title"><a href="">{{ post.name }}</a></div>
+                        <div class="widget-posts__date">{{ post.date }}</div>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+<!-- widget-posts / end -->

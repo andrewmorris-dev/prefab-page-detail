@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" dir="{{ direction|default('ltr') }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Meblya</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+
+    <!-- fonts -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:400,400i,600,600i,700,700i">
+
+    <!-- css -->
+    {% if direction|default('ltr') == 'ltr' %}
+        <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+    {% else %}
+        <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.rtl.min.css">
+    {% endif %}
+    <link rel="stylesheet" href="vendor/owl-carousel/assets/owl.carousel.min.css">
+    <link rel="stylesheet" href="vendor/photoswipe/photoswipe.css">
+    <link rel="stylesheet" href="vendor/photoswipe/default-skin/default-skin.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- fontawesome -->
+    <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+
+    {{ analytics|default('') }}
+</head>
+<body>
+<!-- mobilemenu -->
+<div class="mobilemenu">
+    <div class="mobilemenu__backdrop"></div>
+    <div class="mobilemenu__container">
+        <div class="mobilemenu__header">
+            <div class="mobilemenu__title">Menu</div>
+            <button class="mobilemenu__close" type="button">
+                <svg width="10px" height="10px"><use xlink:href="images/sprite.svg#cross-10"></use></svg>
+            </button>
+        </div>
+        <div class="mobilemenu__body">
+            {% include '/header/mobilemenu.twig' with {'menu': menu} %}
+        </div>
+    </div>
+</div>
+<!-- mobilemenu / end -->
+
+<!-- site -->
+<div class="site">
+    <div class="site__container">
+        <!-- site__header -->
+        <header class="site__header">
+            {% include '/header/header.twig' %}
+        </header>
+        <!-- site__header / end -->
+        <!-- site__body -->
+        <div class="site__body">
+            <!-- page -->
+            <div class="page">
+                {% set page_header = block('page_header') %}
+                {% if page_header is not empty %}
+                    <!-- page__header -->
+                    <div class="page__header">{{ page_header }}</div>
+                    <!-- page__header / end -->
+                {% endif %}
+                <!-- page__body -->
+                <div class="page__body">{% block page_body %}{% endblock %}</div>
+                <!-- page__body / end -->
+            </div>
+            <!-- page / end -->
+        </div>
+        <!-- site__body / end -->
+        <!-- site__footer -->
+        <footer class="site__footer">
+            {% include '/footer/footer.twig' %}
+        </footer>
+        <!-- site__footer / end -->
+    </div>
+</div>
+<!-- site / end -->
+
+<!-- photoswipe -->
+{% include '/partials/photoswipe.twig' %}
+<!-- photoswipe / end -->
+
+<!-- js -->
+<script src="vendor/jquery/jquery.min.js"></script>
+<script src="vendor/owl-carousel/owl.carousel.min.js"></script>
+<script src="vendor/nouislider/nouislider.min.js"></script>
+<script src="vendor/photoswipe/photoswipe.min.js"></script>
+<script src="vendor/photoswipe/photoswipe-ui-default.min.js"></script>
+<script src="vendor/svg4everybody/svg4everybody.min.js"></script>
+<script src="js/main.js"></script>
+<script>svg4everybody();</script>
+</body>
+</html>

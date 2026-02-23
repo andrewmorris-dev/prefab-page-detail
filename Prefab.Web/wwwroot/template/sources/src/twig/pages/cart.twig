@@ -1,0 +1,163 @@
+{% extends '/layouts/basic.twig' %}
+
+{% block page_header %}
+    {% include '/partials/page-header.twig' with {
+        'title': 'Shopping Cart'
+    } %}
+{% endblock %}
+
+{% block page_body %}
+    <div class="block">
+        <div class="container container--max--xl">
+            <div class="row g-custom-30">
+                <div class="col-12">
+                    <div class="cart">
+                        <form>
+                            <table class="cart__table">
+                                <thead class="cart__header">
+                                <tr>
+                                    <td class="cart__column cart__column--image">Image</td>
+                                    <td class="cart__column cart__column--info">Product</td>
+                                    <td class="cart__column cart__column--price">Price</td>
+                                    <td class="cart__column cart__column--quantity">Quantity</td>
+                                    <td class="cart__column cart__column--total">Total</td>
+                                    <td class="cart__column cart__column--remove"></td>
+                                </tr>
+                                </thead>
+                                <tbody class="cart__body">
+                                {% for product in cart.products %}
+                                    <tr>
+                                        <td class="cart__column cart__column--image">
+                                            <a href="product.html"><img srcset="{{ product.image }}.jpg 1x, {{ product.image }}@2x.jpg 2x" src="{{ product.image }}.jpg" alt=""></a>
+                                        </td>
+                                        <td class="cart__column cart__column--info">
+                                            <div class="cart__product-name"><a href="product.html">{{ product.name }}</a></div>
+                                            {% if product.options %}
+                                                <ul class="cart__product-options">
+                                                    {% for option in product.options %}
+                                                        <li>{{ option.title }}: {{ option.value }}</li>
+                                                    {% endfor %}
+                                                </ul>
+                                            {% endif %}
+                                        </td>
+                                        <td class="cart__column cart__column--price" data-title="Price">{{ product.price }}</td>
+                                        <td class="cart__column cart__column--quantity" data-title="Quantity">
+                                            <label for="quantity{{ loop.index0 }}" class="sr-only">Quantity</label>
+                                            <div class="form-control-number">
+                                                <input id="quantity{{ loop.index0 }}" class="form-control form-control-number__input" type="number" min="1" value="{{ product.quantity }}">
+                                                <div class="form-control-number__add"></div>
+                                                <div class="form-control-number__sub"></div>
+                                            </div>
+                                        </td>
+                                        <td class="cart__column cart__column--total" data-title="Total">{{ product.total }}</td>
+                                        <td class="cart__column cart__column--remove">
+                                            <button type="button" class="button-remove button-remove--lg">
+                                                <svg width="10px" height="10px"><use xlink:href="images/sprite.svg#cross-10"></use></svg>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                                </tbody>
+                                <tfoot class="cart__footer">
+                                <tr>
+                                    <td colspan="3" class="cart__column">
+                                        <a href="shop-grid.html" class="btn btn-secondary">Back To Shop</a>
+                                    </td>
+                                    <td colspan="3" class="cart__column text-end">
+                                        <button type="submit" class="btn btn-primary">Update Cart</button>
+                                    </td>
+                                </tr>
+                                </tfoot>
+                            </table>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 d-flex">
+                    <div class="card mb-lg-0 flex-grow-1 d-block">
+                        <div class="card__header"><h4 class="decor-header">Coupon Code</h4></div>
+                        <div class="card__content">
+                            <p>
+                                Etiam lacus lacus, mollis in mattis in, vehicula eu nulla. Nulla nec tellus pellentesque, sollicitudin
+                                augue vitae, auctor quam.
+                            </p>
+                            <form>
+                                <div class="mb-3">
+                                    <input type="text" class="form-control" placeholder="Coupon Code">
+                                </div>
+                                <button type="submit" class="btn btn-primary">Apply Coupon</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 d-flex">
+                    <div class="card mb-lg-0 flex-grow-1">
+                        <div class="card__header"><h4 class="decor-header">Calculate Shipping</h4></div>
+                        <div class="card__content">
+                            <form>
+                                <div class="mb-3">
+                                    <select class="form-select">
+                                        <option>Select a country...</option>
+                                        <option>United States</option>
+                                        <option>Russia</option>
+                                        <option>Italy</option>
+                                        <option>France</option>
+                                        <option>Ukraine</option>
+                                        <option>Germany</option>
+                                        <option>Australia</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <input type="text" class="form-control" placeholder="State / Country">
+                                </div>
+                                <div class="mb-3">
+                                    <input type="text" class="form-control" placeholder="Town / City">
+                                </div>
+                                <div class="mb-3">
+                                    <input type="text" class="form-control" placeholder="Postcode / ZIP">
+                                </div>
+                                <button type="submit" class="btn btn-primary">Update</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 d-flex">
+                    <div class="card mb-0 flex-grow-1">
+                        <div class="card__header"><h4 class="decor-header">Cart Totals</h4></div>
+                        <div class="card__content cart-totals">
+                            <table class="cart-totals__table">
+                                <thead>
+                                <tr>
+                                    <th>Subtotal</th>
+                                    <td>{{ (cart.checkout_totals|first).value }}</td>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                {% for total in cart.totals %}
+                                    {% if not loop.last and not loop.first %}
+                                        <tr>
+                                            <th>{{ total.title }}</th>
+                                            <td>{{ total.value }}</td>
+                                        </tr>
+                                    {% endif %}
+                                {% endfor %}
+                                </tbody>
+                                <tfoot>
+                                <tr>
+                                    <th>Total</th>
+                                    <td>{{ (cart.totals|last).value }}</td>
+                                </tr>
+                                </tfoot>
+                            </table>
+
+                            <button type="submit" class="btn btn-primary btn-lg cart-totals__button">Checkout</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+{% endblock %}

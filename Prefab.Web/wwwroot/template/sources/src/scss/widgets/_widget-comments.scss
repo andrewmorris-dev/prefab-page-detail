@@ -1,0 +1,40 @@
+/*
+ * widget-comments
+ */
+
+@import '../variables';
+
+
+.widget-comments {}
+.widget-comments__list {
+    font-size: 14px;
+    line-height: 20px;
+    list-style: none;
+    padding: 0;
+    margin: 0 -20px;
+}
+.widget-comments__item {
+    padding: 12px 20px;
+    border-top: 1px solid $card-divider-color;
+
+    &:last-child {
+        border-bottom: 1px solid $card-divider-color;
+    }
+
+    a {
+        color: inherit;
+        transition: color .15s;
+        text-decoration: none;
+    }
+    a:hover {
+        color: $card-link-hover-color;
+    }
+}
+.widget-comments__author {
+    font-weight: 600;
+}
+.widget-comments__date {
+    margin-top: 2px;
+    font-size: 12px;
+    color: $card-font-muted-color;
+}
